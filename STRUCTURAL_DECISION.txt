@@ -1,0 +1,29 @@
+BIGBANG VIP CHALLENGE — FINAL APPROVED STRUCTURE (21 QUESTIONS)
+
+Distribution:
+- Easy MC: 10
+- Hell MC: 5
+- Guess The Song: 6
+TOTAL: 21
+
+Song rules:
+- Songs 01–03: 5s clips, max 3 plays, 30s answer timer
+- Songs 04–05: 3s clips
+- Song 06: 2s clip
+- No song repeats within a game
+- Player UI hides Easy/Medium/Hard, C1/C2, filenames, internal IDs
+
+Official Ranking Tiers (LOCKED — do not change without approval):
+- NEW FAN: 0–6
+- REAL FAN: 7–13
+- SENIOR VIP: 14–19
+- TRUE VIP: 20–21
+
+Scoring:
+- 1 point per correct answer only
+- Unanswered / wrong / timeout = 0 points for that question
+- Max score 21
+
+Result page:
+- Premium black/gold theme, animated score, rank FX
+- Shareable Instagram Stories card 1080x1920

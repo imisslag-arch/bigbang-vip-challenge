@@ -1,0 +1,13 @@
+# Local / source-only (do not publish full archives)
+_source_candidates_readonly/
+BIGBANG_32_candidate_clips/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+
+# Editor
+.vscode/
+.idea/

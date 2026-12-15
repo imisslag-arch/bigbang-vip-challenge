@@ -1,0 +1,18 @@
+{
+  "name": "BIGBANG VIP Challenge",
+  "short_name": "VIP Challenge",
+  "description": "YEW SPACE × BIGBANG VIP quiz — are you a real VIP?",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090909",
+  "theme_color": "#090909",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "assets/yew-space-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

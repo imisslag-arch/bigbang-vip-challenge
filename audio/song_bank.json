@@ -1,0 +1,348 @@
+[
+  {
+    "songId": "bang_bang_bang",
+    "title": "Bang Bang Bang",
+    "aliases": [
+      "bang bang bang",
+      "bangbangbang",
+      "뱅뱅뱅"
+    ],
+    "difficulty": "EASY",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/easy_bang_bang_bang_c1.mp3",
+        "file3": "audio/3s/easy_bang_bang_bang_c1.mp3",
+        "file2": "audio/2s/easy_bang_bang_bang_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/easy_bang_bang_bang_c2.mp3",
+        "file3": "audio/3s/easy_bang_bang_bang_c2.mp3",
+        "file2": "audio/2s/easy_bang_bang_bang_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "fantastic_baby",
+    "title": "Fantastic Baby",
+    "aliases": [
+      "fantastic baby",
+      "fantasticbaby"
+    ],
+    "difficulty": "EASY",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/easy_fantastic_baby_c1.mp3",
+        "file3": "audio/3s/easy_fantastic_baby_c1.mp3",
+        "file2": "audio/2s/easy_fantastic_baby_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/easy_fantastic_baby_c2.mp3",
+        "file3": "audio/3s/easy_fantastic_baby_c2.mp3",
+        "file2": "audio/2s/easy_fantastic_baby_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "lets_not_fall_in_love",
+    "title": "Let's Not Fall in Love",
+    "aliases": [
+      "lets not fall in love",
+      "let's not fall in love",
+      "우리 사랑하지 말아요"
+    ],
+    "difficulty": "EASY",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/easy_lets_not_fall_in_love_c1.mp3",
+        "file3": "audio/3s/easy_lets_not_fall_in_love_c1.mp3",
+        "file2": "audio/2s/easy_lets_not_fall_in_love_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/easy_lets_not_fall_in_love_c2.mp3",
+        "file3": "audio/3s/easy_lets_not_fall_in_love_c2.mp3",
+        "file2": "audio/2s/easy_lets_not_fall_in_love_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "lies",
+    "title": "Lies",
+    "aliases": [
+      "lies",
+      "거짓말",
+      "geojitmal"
+    ],
+    "difficulty": "EASY",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/easy_lies_c1.mp3",
+        "file3": "audio/3s/easy_lies_c1.mp3",
+        "file2": "audio/2s/easy_lies_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/easy_lies_c2.mp3",
+        "file3": "audio/3s/easy_lies_c2.mp3",
+        "file2": "audio/2s/easy_lies_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "loser_japanese",
+    "title": "Loser (Japanese Ver.)",
+    "aliases": [
+      "loser",
+      "loser japanese",
+      "루저"
+    ],
+    "difficulty": "EASY",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/easy_loser_japanese_c1.mp3",
+        "file3": "audio/3s/easy_loser_japanese_c1.mp3",
+        "file2": "audio/2s/easy_loser_japanese_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/easy_loser_japanese_c2.mp3",
+        "file3": "audio/3s/easy_loser_japanese_c2.mp3",
+        "file2": "audio/2s/easy_loser_japanese_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "blue_acapella",
+    "title": "Blue (Acapella)",
+    "aliases": [
+      "blue",
+      "blue acapella",
+      "blue acappella",
+      "블루"
+    ],
+    "difficulty": "MEDIUM",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/medium_blue_acapella_c1.mp3",
+        "file3": "audio/3s/medium_blue_acapella_c1.mp3",
+        "file2": "audio/2s/medium_blue_acapella_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/medium_blue_acapella_c2.mp3",
+        "file3": "audio/3s/medium_blue_acapella_c2.mp3",
+        "file2": "audio/2s/medium_blue_acapella_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "dirty_cash",
+    "title": "Dirty Cash",
+    "aliases": [
+      "dirty cash"
+    ],
+    "difficulty": "MEDIUM",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/medium_dirty_cash_c1.mp3",
+        "file3": "audio/3s/medium_dirty_cash_c1.mp3",
+        "file2": "audio/2s/medium_dirty_cash_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/medium_dirty_cash_c2.mp3",
+        "file3": "audio/3s/medium_dirty_cash_c2.mp3",
+        "file2": "audio/2s/medium_dirty_cash_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "haru_haru_acoustic",
+    "title": "Haru Haru (Acoustic)",
+    "aliases": [
+      "haru haru",
+      "haruharu",
+      "하루하루",
+      "haru haru acoustic"
+    ],
+    "difficulty": "MEDIUM",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/medium_haru_haru_acoustic_c1.mp3",
+        "file3": "audio/3s/medium_haru_haru_acoustic_c1.mp3",
+        "file2": "audio/2s/medium_haru_haru_acoustic_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/medium_haru_haru_acoustic_c2.mp3",
+        "file3": "audio/3s/medium_haru_haru_acoustic_c2.mp3",
+        "file2": "audio/2s/medium_haru_haru_acoustic_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "lalala",
+    "title": "La-La-La",
+    "aliases": [
+      "la la la",
+      "lalala",
+      "라라라",
+      "la-la-la"
+    ],
+    "difficulty": "MEDIUM",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/medium_lalala_c1.mp3",
+        "file3": "audio/3s/medium_lalala_c1.mp3",
+        "file2": "audio/2s/medium_lalala_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/medium_lalala_c2.mp3",
+        "file3": "audio/3s/medium_lalala_c2.mp3",
+        "file2": "audio/2s/medium_lalala_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "oh_my_friend",
+    "title": "Oh My Friend",
+    "aliases": [
+      "oh my friend"
+    ],
+    "difficulty": "MEDIUM",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/medium_oh_my_friend_c1.mp3",
+        "file3": "audio/3s/medium_oh_my_friend_c1.mp3",
+        "file2": "audio/2s/medium_oh_my_friend_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/medium_oh_my_friend_c2.mp3",
+        "file3": "audio/3s/medium_oh_my_friend_c2.mp3",
+        "file2": "audio/2s/medium_oh_my_friend_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "tell_me_goodbye",
+    "title": "Tell Me Goodbye",
+    "aliases": [
+      "tell me goodbye",
+      "tell me goobye"
+    ],
+    "difficulty": "MEDIUM",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/medium_tell_me_goodbye_c1.mp3",
+        "file3": "audio/3s/medium_tell_me_goodbye_c1.mp3",
+        "file2": "audio/2s/medium_tell_me_goodbye_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/medium_tell_me_goodbye_c2.mp3",
+        "file3": "audio/3s/medium_tell_me_goodbye_c2.mp3",
+        "file2": "audio/2s/medium_tell_me_goodbye_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "fool_of_tears",
+    "title": "A Fool of Tears",
+    "aliases": [
+      "a fool of tears",
+      "fool of tears",
+      "눈물뿐인 바보",
+      "nunmulppunin babo"
+    ],
+    "difficulty": "HARD",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/hard_fool_of_tears_c1.mp3",
+        "file3": "audio/3s/hard_fool_of_tears_c1.mp3",
+        "file2": "audio/2s/hard_fool_of_tears_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/hard_fool_of_tears_c2.mp3",
+        "file3": "audio/3s/hard_fool_of_tears_c2.mp3",
+        "file2": "audio/2s/hard_fool_of_tears_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "crazy_dog",
+    "title": "Crazy Dog",
+    "aliases": [
+      "crazy dog"
+    ],
+    "difficulty": "HARD",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/hard_crazy_dog_c1.mp3",
+        "file3": "audio/3s/hard_crazy_dog_c1.mp3",
+        "file2": "audio/2s/hard_crazy_dog_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/hard_crazy_dog_c2.mp3",
+        "file3": "audio/3s/hard_crazy_dog_c2.mp3",
+        "file2": "audio/2s/hard_crazy_dog_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "monster_acapella",
+    "title": "Monster (Acapella)",
+    "aliases": [
+      "monster",
+      "monster acapella",
+      "monster acappella"
+    ],
+    "difficulty": "HARD",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/hard_monster_acapella_c1.mp3",
+        "file3": "audio/3s/hard_monster_acapella_c1.mp3",
+        "file2": "audio/2s/hard_monster_acapella_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/hard_monster_acapella_c2.mp3",
+        "file3": "audio/3s/hard_monster_acapella_c2.mp3",
+        "file2": "audio/2s/hard_monster_acapella_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "stupid_liar_acapella",
+    "title": "Stupid Liar (Acapella)",
+    "aliases": [
+      "stupid liar",
+      "stupid liar acapella"
+    ],
+    "difficulty": "HARD",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/hard_stupid_liar_acapella_c1.mp3",
+        "file3": "audio/3s/hard_stupid_liar_acapella_c1.mp3",
+        "file2": "audio/2s/hard_stupid_liar_acapella_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/hard_stupid_liar_acapella_c2.mp3",
+        "file3": "audio/3s/hard_stupid_liar_acapella_c2.mp3",
+        "file2": "audio/2s/hard_stupid_liar_acapella_c2.mp3"
+      }
+    }
+  },
+  {
+    "songId": "we_belong_together_acapella",
+    "title": "We Belong Together (Acapella)",
+    "aliases": [
+      "we belong together",
+      "we belong together acapella"
+    ],
+    "difficulty": "HARD",
+    "sections": {
+      "C1": {
+        "file5": "audio/5s/hard_we_belong_together_acapella_c1.mp3",
+        "file3": "audio/3s/hard_we_belong_together_acapella_c1.mp3",
+        "file2": "audio/2s/hard_we_belong_together_acapella_c1.mp3"
+      },
+      "C2": {
+        "file5": "audio/5s/hard_we_belong_together_acapella_c2.mp3",
+        "file3": "audio/3s/hard_we_belong_together_acapella_c2.mp3",
+        "file2": "audio/2s/hard_we_belong_together_acapella_c2.mp3"
+      }
+    }
+  }
+]

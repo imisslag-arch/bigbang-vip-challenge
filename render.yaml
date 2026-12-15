@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bigbang-vip-challenge
+    runtime: static
+    plan: free
+    staticPublishPath: .
+    buildCommand: echo "Static site — no build required"
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: public, max-age=300
+      - path: /audio/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=86400

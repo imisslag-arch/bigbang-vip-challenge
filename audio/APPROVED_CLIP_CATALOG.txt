@@ -1,0 +1,35 @@
+BIGBANG 猜歌候选片段（每段 5 秒）
+说明：每首提供两个不同的中段候选；已排除 Love Song Remix。片段位置刻意避开开头及结尾，但这只是初筛候选，最终是否够 tricky 需要实际试听确认。
+
+01. BIGBANG #Ub208#Ubb3c#Ubfd0#Uc778 #Ubc14#Ubcf4 A FOOL OF TEARS M V.mp3 | 候选 C1 | 原曲起点 70.49s | 文件 01_BIGBANG_Ub208_Ubb3c_Ubfd0_Uc778_Ubc14_Ubcf4_A_FO_C1.mp3
+01. BIGBANG #Ub208#Ubb3c#Ubfd0#Uc778 #Ubc14#Ubcf4 A FOOL OF TEARS M V.mp3 | 候选 C2 | 原曲起点 140.98s | 文件 01_BIGBANG_Ub208_Ubb3c_Ubfd0_Uc778_Ubc14_Ubcf4_A_FO_C2.mp3
+02. BIGBANG DIRTY CASH M V.mp3 | 候选 C1 | 原曲起点 72.89s | 文件 02_BIGBANG_DIRTY_CASH_M_V_C1.mp3
+02. BIGBANG DIRTY CASH M V.mp3 | 候选 C2 | 原曲起点 132.05s | 文件 02_BIGBANG_DIRTY_CASH_M_V_C2.mp3
+03. BIGBANG LIES #Uac70#Uc9d3#Ub9d0 M V.mp3 | 候选 C1 | 原曲起点 117.78s | 文件 03_BIGBANG_LIES_Uac70_Uc9d3_Ub9d0_M_V_C1.mp3
+03. BIGBANG LIES #Uac70#Uc9d3#Ub9d0 M V.mp3 | 候选 C2 | 原曲起点 197.28s | 文件 03_BIGBANG_LIES_Uac70_Uc9d3_Ub9d0_M_V_C2.mp3
+04. BIGBANG_-_BANGBANGBANG_(mp3.pm).mp3 | 候选 C1 | 原曲起点 53.30s | 文件 04_BIGBANG_BANGBANGBANG_mp3_pm_C1.mp3
+04. BIGBANG_-_BANGBANGBANG_(mp3.pm).mp3 | 候选 C2 | 原曲起点 67.94s | 文件 04_BIGBANG_BANGBANGBANG_mp3_pm_C2.mp3
+05. BIGBANG_-_BLUE_Official_Acapella_(mp3.pm).mp3 | 候选 C1 | 原曲起点 67.63s | 文件 05_BIGBANG_BLUE_Official_Acapella_mp3_pm_C1.mp3
+05. BIGBANG_-_BLUE_Official_Acapella_(mp3.pm).mp3 | 候选 C2 | 原曲起点 145.76s | 文件 05_BIGBANG_BLUE_Official_Acapella_mp3_pm_C2.mp3
+06. BIGBANG_-_Crazy_Dog_(mp3.pm).aac | 候选 C1 | 原曲起点 75.75s | 文件 06_BIGBANG_Crazy_Dog_mp3_pm_C1.mp3
+06. BIGBANG_-_Crazy_Dog_(mp3.pm).aac | 候选 C2 | 原曲起点 147.10s | 文件 06_BIGBANG_Crazy_Dog_mp3_pm_C2.mp3
+07. BIGBANG_-_Haru_Haru_Acoustic_Version_(mp3.pm).aac | 候选 C1 | 原曲起点 105.94s | 文件 07_BIGBANG_Haru_Haru_Acoustic_Version_mp3_pm_C1.mp3
+07. BIGBANG_-_Haru_Haru_Acoustic_Version_(mp3.pm).aac | 候选 C2 | 原曲起点 153.61s | 文件 07_BIGBANG_Haru_Haru_Acoustic_Version_mp3_pm_C2.mp3
+08. BIGBANG_-_LETS_NOT_FALL_IN_LOVE_(mp3.pm).mp3 | 候选 C1 | 原曲起点 96.44s | 文件 08_BIGBANG_LETS_NOT_FALL_IN_LOVE_mp3_pm_C1.mp3
+08. BIGBANG_-_LETS_NOT_FALL_IN_LOVE_(mp3.pm).mp3 | 候选 C2 | 原曲起点 132.47s | 文件 08_BIGBANG_LETS_NOT_FALL_IN_LOVE_mp3_pm_C2.mp3
+09. BIGBANG_-_LaLaLa_(mp3.pm).mp3 | 候选 C1 | 原曲起点 51.86s | 文件 09_BIGBANG_LaLaLa_mp3_pm_C1.mp3
+09. BIGBANG_-_LaLaLa_(mp3.pm).mp3 | 候选 C2 | 原曲起点 119.82s | 文件 09_BIGBANG_LaLaLa_mp3_pm_C2.mp3
+10. BIGBANG_-_Monster_Acappella_(mp3.pm).mp3 | 候选 C1 | 原曲起点 79.72s | 文件 10_BIGBANG_Monster_Acappella_mp3_pm_C1.mp3
+10. BIGBANG_-_Monster_Acappella_(mp3.pm).mp3 | 候选 C2 | 原曲起点 134.03s | 文件 10_BIGBANG_Monster_Acappella_mp3_pm_C2.mp3
+11. BIGBANG_-_Stupid_Liar_Official_Acapella_(mp3.pm).mp3 | 候选 C1 | 原曲起点 93.96s | 文件 11_BIGBANG_Stupid_Liar_Official_Acapella_mp3_pm_C1.mp3
+11. BIGBANG_-_Stupid_Liar_Official_Acapella_(mp3.pm).mp3 | 候选 C2 | 原曲起点 146.81s | 文件 11_BIGBANG_Stupid_Liar_Official_Acapella_mp3_pm_C2.mp3
+12. BIGBANG_-_We_belong_together_Official_Acapella_(mp3.pm).mp3 | 候选 C1 | 原曲起点 108.48s | 文件 12_BIGBANG_We_belong_together_Official_Acapella_mp3_C1.mp3
+12. BIGBANG_-_We_belong_together_Official_Acapella_(mp3.pm).mp3 | 候选 C2 | 原曲起点 159.74s | 文件 12_BIGBANG_We_belong_together_Official_Acapella_mp3_C2.mp3
+13. Big Bang Oh My Friend MV.mp3 | 候选 C1 | 原曲起点 60.58s | 文件 13_Big_Bang_Oh_My_Friend_MV_C1.mp3
+13. Big Bang Oh My Friend MV.mp3 | 候选 C2 | 原曲起点 121.16s | 文件 13_Big_Bang_Oh_My_Friend_MV_C2.mp3
+14. Big_Bang_-_Loser_Japanese_Ver._(mp3.pm).aac | 候选 C1 | 原曲起点 75.82s | 文件 14_Big_Bang_Loser_Japanese_Ver_mp3_pm_C1.mp3
+14. Big_Bang_-_Loser_Japanese_Ver._(mp3.pm).aac | 候选 C2 | 原曲起点 137.35s | 文件 14_Big_Bang_Loser_Japanese_Ver_mp3_pm_C2.mp3
+15. Big_Bang_-_Tell_Me_Goobye_(mp3.pm).mp3 | 候选 C1 | 原曲起点 97.09s | 文件 15_Big_Bang_Tell_Me_Goobye_mp3_pm_C1.mp3
+15. Big_Bang_-_Tell_Me_Goobye_(mp3.pm).mp3 | 候选 C2 | 原曲起点 162.63s | 文件 15_Big_Bang_Tell_Me_Goobye_mp3_pm_C2.mp3
+17. FANTASTIC BABY - #U8f7b#U97f3#U4e50#U7f51.mp3 | 候选 C1 | 原曲起点 67.37s | 文件 17_FANTASTIC_BABY_U8f7b_U97f3_U4e50_U7f51_C1.mp3
+17. FANTASTIC BABY - #U8f7b#U97f3#U4e50#U7f51.mp3 | 候选 C2 | 原曲起点 145.19s | 文件 17_FANTASTIC_BABY_U8f7b_U97f3_U4e50_U7f51_C2.mp3

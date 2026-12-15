@@ -2,12 +2,14 @@
 
 YEW SPACE × BIGBANG offline-friendly VIP quiz (21 questions).
 
-**Live:** deploy via Render after connecting this repo.  
+**Live (phone HTTPS):** https://bigbang-vip-challenge.onrender.com/  
+**Mirror:** https://imisslag-arch.github.io/bigbang-vip-challenge/  
+**Repo:** https://github.com/imisslag-arch/bigbang-vip-challenge  
 **Sponsor:** [YEW'S SPACE Camera Rental](https://www.yewspace.my/) · Instagram [@yewspace_camerarental](https://www.instagram.com/yewspace_camerarental/)
 
 ## Play
 
-- Open the site on phone or desktop (same Wi‑Fi not required once hosted).
+- Open the **Live** link on any phone browser (Safari / Chrome) — HTTPS works for audio + Instagram share.
 - 10 Easy MC + 5 Hell MC + 6 Guess The Song = **21** questions.
 - Song clips: 5s / 3s / 2s (approved short excerpts only).
 
@@ -32,12 +34,8 @@ Or double-click `start_server.bat` on Windows.
 
 ## Deploy (Render)
 
-1. Push this repo to GitHub (public).
-2. In [Render](https://dashboard.render.com/) → **New** → **Static Site**.
-3. Connect the repo; publish directory = `.` (root).
-4. Or use Blueprint: `render.yaml` in repo root.
-
-Phone tip: open the Render URL over **HTTPS** so audio + Instagram share work on mobile Safari/Chrome.
+Already live: **https://bigbang-vip-challenge.onrender.com/**  
+Service auto-deploys on every push to `master` (`render.yaml` Blueprint / static site).
 
 ## Structure
 

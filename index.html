@@ -355,7 +355,14 @@ function igHandle(){return "@"+BRAND.ig}
 function shareCaption(){
   const tier=((window.__lastResult&&window.__lastResult.tier&&window.__lastResult.tier.title)||"VIP");
   const s=(window.__lastResult&&window.__lastResult.score!=null)?window.__lastResult.score:score;
-  return tier+" · "+s+" / 21 👑 BIGBANG VIP Challenge by YEW'S SPACE\nTag us "+igHandle()+" ✨\n#BIGBANG #VIPChallenge #YewSpace";
+  return "👑 **"+tier+" · "+s+" / 21**\n\n"+
+    "**YEW SPACE × vivo**\n"+
+    "PRESENTS\n"+
+    "**BIGBANG VIP CHALLENGE**\n\n"+
+    "Are you a REAL VIP? 👀\n\n"+
+    "Score your way to TRUE VIP status and stand a chance to **WIN a vivo X500 Pro Max** for your next BIGBANG concert! 🎤\n\n"+
+    "Tag "+igHandle()+" ✨\n\n"+
+    "#BIGBANG #VIPChallenge #YewSpace #vivo";
 }
 function loadImg(src){
   return new Promise(resolve=>{

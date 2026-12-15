@@ -158,11 +158,11 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
   <div class="ig-sheet-card">
     <h3>Share to Instagram Story</h3>
     <div class="ig-handle">@yewspace_camerarental</div>
-    <p>网页不能自动帮你 tag，但可以一键分享卡片 + 复制账号。发 Story 时用 Mention 标我们！</p>
+    <p>Instagram 不允许网页直接塞图进 Story。手机点分享后，在系统菜单选 <b>Instagram</b>；发 Story 时 Mention 我们！</p>
     <ol class="ig-steps">
-      <li>点下方「分享图片」或「保存卡片」</li>
-      <li>打开 Instagram → 新 Story → 选刚保存的卡片</li>
-      <li>点贴纸 → <b>Mention</b> → 搜 <b>@yewspace_camerarental</b></li>
+      <li>系统分享菜单 → 选 Instagram / Stories</li>
+      <li>若没菜单：卡片已保存 → IG 新 Story → 选该图</li>
+      <li>贴纸 → <b>Mention</b> → <b>@yewspace_camerarental</b></li>
       <li>发布！我们会去看 👑</li>
     </ol>
     <div class="ig-actions">
@@ -480,28 +480,42 @@ function closeIgSheet(){
   sheet.classList.remove("open");
   sheet.setAttribute("aria-hidden","true");
 }
-async function shareImageToIg(){
+async function makeShareFile(){
   const c=await drawShareCard();
   const blob=await new Promise(res=>c.toBlob(res,"image/png"));
-  if(!blob){alert("无法生成分享卡片");return}
-  const file=new File([blob],"bigbang-vip-result.png",{type:"image/png"});
+  if(!blob) return null;
+  return {blob,file:new File([blob],"bigbang-vip-result.png",{type:"image/png"})};
+}
+async function shareImageToIg(){
+  const pack=await makeShareFile();
+  if(!pack){alert("无法生成分享卡片");return false}
+  const {blob,file}=pack;
   const payload={files:[file],title:"BIGBANG VIP Challenge",text:shareCaption()};
   try{
     if(navigator.canShare&&navigator.canShare({files:[file]})){
       await navigator.share(payload);
-      return;
+      return true; // system share sheet opened — pick Instagram / Stories
     }
-  }catch(e){ /* user cancel or unsupported */ }
+  }catch(e){
+    if(e&&(e.name==="AbortError"||e.name==="NotAllowedError")) return false; // user cancelled
+  }
+  // Fallback: save image, then guide into IG Stories (web cannot inject image into IG directly)
   downloadShareBlob(blob);
-  // Try open IG story camera on mobile after save
+  openIgSheet();
   setTimeout(()=>{
     const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     if(isMobile) location.href="instagram://story-camera";
-  },600);
+  },700);
+  return false;
 }
 async function shareResultCard(){
-  await copyIgHandle();
-  openIgSheet();
+  // One-tap: open native share sheet with result image (user picks Instagram)
+  copyIgHandle();
+  const shared=await shareImageToIg();
+  if(shared){
+    // Soft reminder after returning from share sheet
+    setTimeout(()=>openIgSheet(),400);
+  }
 }
 function openInstagram(){
   const isMobile=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);

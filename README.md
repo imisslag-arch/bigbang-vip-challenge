@@ -7,9 +7,16 @@ YEW SPACE × BIGBANG offline-friendly VIP quiz (21 questions).
 **Repo:** https://github.com/imisslag-arch/bigbang-vip-challenge  
 **Sponsor:** [YEW'S SPACE Camera Rental](https://www.yewspace.my/) · Instagram [@yewspace_camerarental](https://www.instagram.com/yewspace_camerarental/)
 
+## QR → jump into quiz
+
+- **Scan URL (auto-start):** https://bigbang-vip-challenge.onrender.com/?play=1  
+- **QR image:** `assets/quiz-qr.png`  
+- **Print page:** open `qr.html` (or `/qr.html` on the live site) and print for booth use.
+
 ## Play
 
 - Open the **Live** link on any phone browser (Safari / Chrome) — HTTPS works for audio + Instagram share.
+- Or scan the QR / open `/?play=1` to skip the home screen and start answering immediately.
 - 10 Easy MC + 5 Hell MC + 6 Guess The Song = **21** questions.
 - Song clips: 5s / 3s / 2s (approved short excerpts only).
 

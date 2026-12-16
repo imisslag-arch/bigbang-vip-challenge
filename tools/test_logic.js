@@ -18,8 +18,8 @@ function pickSongRound(){
     const files=s.sections[section];
     let playSeconds,file,maxPlays;
     if(i<=2){playSeconds=5;file=files.file5;maxPlays=3}
-    else if(i<=4){playSeconds=3;file=files.file3;maxPlays=1}
-    else{playSeconds=2;file=files.file2;maxPlays=1}
+    else if(i<=4){playSeconds=3;file=files.file3;maxPlays=2}
+    else{playSeconds=2;file=files.file2;maxPlays=2}
     return {songId:s.songId,playSeconds,file,maxPlays,section,songSlot:i+1};
   });
 }
@@ -52,9 +52,9 @@ for (let i=0;i<40;i++){
   assert(round[0].playSeconds===5 && round[0].maxPlays===3 && round[0].file.includes('/5s/'), 'slot1');
   assert(round[1].playSeconds===5 && round[1].maxPlays===3, 'slot2');
   assert(round[2].playSeconds===5 && round[2].maxPlays===3, 'slot3');
-  assert(round[3].playSeconds===3 && round[3].maxPlays===1 && round[3].file.includes('/3s/'), 'slot4');
-  assert(round[4].playSeconds===3 && round[4].file.includes('/3s/'), 'slot5');
-  assert(round[5].playSeconds===2 && round[5].maxPlays===1 && round[5].file.includes('/2s/'), 'slot6');
+  assert(round[3].playSeconds===3 && round[3].maxPlays===2 && round[3].file.includes('/3s/'), 'slot4');
+  assert(round[4].playSeconds===3 && round[4].maxPlays===2 && round[4].file.includes('/3s/'), 'slot5');
+  assert(round[5].playSeconds===2 && round[5].maxPlays===2 && round[5].file.includes('/2s/'), 'slot6');
   signatures.add(round.map(r=>r.songId).sort().join('|'));
 }
 assert(signatures.size>1, 'not randomizing');

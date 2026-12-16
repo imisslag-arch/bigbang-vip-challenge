@@ -20,7 +20,7 @@ const safePool = [
   { zh: "太阳", en: "Taeyang" },
   { zh: "大声", en: "Daesung" },
   { zh: "VIP", en: "VIP" },
-  { zh: "皇冠灯", en: "Crown Bong" },
+  { zh: "Bang Bong", en: "Bang Bong" },
 ];
 const bad = /胜利|Seungri|seungri|T\.O\.P|\bTOP\b|崔胜铉|Choi Seung/i;
 

@@ -12,8 +12,8 @@
 <title>BIGBANG VIP QUIZ</title>
 <style>
 :root{--gold:#d8b45a;--bg:#090909;--panel:#171717;--muted:#a7a7a7;--line:#34302a}
-*{box-sizing:border-box}body{margin:0;color:#f6f2e9;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;background:#090909}
-button,input{font:inherit}.wrap{max-width:720px;margin:auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;color:#f6f2e9;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;background:#090909}
+button,input{font:inherit}.wrap{width:100%;max-width:720px;margin:auto;padding:22px 18px calc(40px + env(safe-area-inset-bottom));padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
 button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .answer,#songInput{font-size:16px}.top{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:12px;letter-spacing:3px;font-weight:800}
 .pill{border:1px solid #5a4925;border-radius:99px;padding:7px 11px;color:#e8d49d;font-size:11px;letter-spacing:1px}
@@ -24,10 +24,16 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 @media(min-width:600px){.wrap{padding-top:30px}.hero{padding-top:58px}.panel{padding:28px}}
 
 /* === Premium Result & Ranking === */
-#result{position:relative}
-#result .result-hero{text-align:center;padding:28px 10px 8px}
-#result .result-panel{position:relative;overflow:hidden;text-align:center;border:1px solid #5a4925;background:linear-gradient(160deg,#1c1810 0%,#0e0e0e 45%,#16120a 100%);box-shadow:0 0 0 1px #d8b45a22,0 24px 60px #000a}
-#result .result-panel::before{content:"";position:absolute;inset:-40% -20% auto;height:60%;background:radial-gradient(ellipse at center,#d8b45a33 0%,transparent 70%);pointer-events:none;animation:goldAura 4s ease-in-out infinite}
+#result{position:relative;width:100%;max-width:100%;min-width:0}
+.result-sheet{position:relative;display:flex;flex-direction:column;align-items:stretch;width:100%;max-width:100%;min-width:0;overflow:hidden;border:1px solid #d8b45a;border-radius:20px;background:linear-gradient(160deg,#1c1810f0 0%,#0e0e0ee8 45%,#16120af2 100%);box-shadow:0 0 0 1px #d8b45a55,0 24px 60px #000a;padding:18px 16px 16px}
+.result-sheet::before{content:"";position:absolute;inset:-40% -20% auto;height:60%;background:radial-gradient(ellipse at center,#d8b45a33 0%,transparent 70%);pointer-events:none;animation:goldAura 4s ease-in-out infinite}
+#result .result-hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;max-width:100%;gap:6px;padding:4px 4px 14px}
+#result .result-logo{width:min(68%,220px);max-width:100%;height:auto;margin:0 auto;display:block;filter:drop-shadow(0 6px 18px #0009)}
+#result .result-brand,#result .result-title,#result .result-kicker{position:static;display:block;width:100%;max-width:100%;margin:0;overflow-wrap:break-word}
+#result .result-brand{color:#d8b45a;font-weight:800;letter-spacing:.14em;line-height:1.35;font-size:clamp(11px,3.2vw,14px);text-transform:uppercase}
+#result .result-title{color:#f6f2e9;font-weight:900;letter-spacing:.04em;line-height:1.05;font-size:clamp(26px,7.6vw,44px)}
+#result .result-kicker{color:#b9aa83;font-weight:800;letter-spacing:.28em;line-height:1.4;font-size:clamp(10px,2.8vw,13px)}
+#result .result-panel{position:relative;z-index:1;overflow:visible;text-align:center;width:100%;max-width:100%;min-width:0;border:0;border-radius:0;box-shadow:none;background:transparent!important;padding:0}
 @keyframes goldAura{0%,100%{opacity:.45;transform:scale(1)}50%{opacity:.85;transform:scale(1.08)}}
 .score-reveal{font-size:clamp(52px,14vw,84px);font-weight:900;color:var(--gold);margin:8px 0 4px;letter-spacing:-2px;text-shadow:0 0 28px #d8b45a66;animation:scorePop .9s cubic-bezier(.2,1.4,.3,1) both}
 @keyframes scorePop{0%{opacity:0;transform:scale(.55) translateY(18px)}60%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
@@ -46,19 +52,22 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 #result.rank-new .score-reveal{text-shadow:none;font-size:clamp(44px,12vw,68px)}
 #result.rank-new .rank-title{background:linear-gradient(110deg,#cfc8b8,#9a9284);-webkit-background-clip:text;background-clip:text}
 #result.rank-real .rank-badge{animation:badgePulse 2s ease-in-out infinite}
-#result.rank-senior .result-panel{box-shadow:0 0 0 1px #d8b45a55,0 0 50px #d8b45a33,0 24px 60px #000a}
+#result.rank-senior .result-sheet{box-shadow:0 0 0 1px #d8b45a55,0 0 50px #d8b45a33,0 24px 60px #000a}
 #result.rank-senior .rank-badge{animation:badgePulse 1.6s ease-in-out infinite}
-#result.rank-true .result-panel{box-shadow:0 0 0 1px #f0d58d88,0 0 70px #d8b45a55,0 24px 60px #000a}
+#result.rank-true .result-sheet{box-shadow:0 0 0 1px #f0d58d88,0 0 70px #d8b45a55,0 24px 60px #000a}
 #result.rank-true .rank-badge{animation:trueSpin 3s linear infinite;border-width:3px;box-shadow:0 0 50px #f0d58daa}
 #result.rank-true .score-reveal{animation:scorePop .9s cubic-bezier(.2,1.4,.3,1) both,trueGlow 1.8s ease-in-out infinite alternate}
 @keyframes trueSpin{to{transform:rotate(360deg)}}
 @keyframes trueGlow{from{text-shadow:0 0 20px #d8b45a66}to{text-shadow:0 0 48px #f0d58dcc,0 0 80px #d8b45a88}}
 #result.rank-true .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#f0d58d;pointer-events:none;animation:sparkFly 1.8s ease-out infinite}
 @keyframes sparkFly{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(0)}}
-.share-actions{display:grid;gap:10px;margin-top:8px}
-.share-note{font-size:11px;color:#7a7468;margin-top:8px;line-height:1.5}
+.share-actions{display:grid;gap:10px;margin-top:8px;width:100%}
+.share-actions .btn{white-space:normal;line-height:1.3;max-width:100%}
+.share-actions .btn.secondary{margin-top:0}
+.share-note{font-size:clamp(11px,3vw,13px);color:#7a7468;margin-top:8px;line-height:1.5;overflow-wrap:anywhere}
 .share-note a{color:#d8b45a;text-decoration:none}
-#shareCard{position:fixed;left:-9999px;top:0;width:1080px;height:1920px}
+.share-export{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+#shareCard{display:block;width:1080px;height:1920px}
 .ig-sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:#000a;padding:18px;opacity:0;pointer-events:none;transition:opacity .2s}
 .ig-sheet.open{opacity:1;pointer-events:auto}
 .ig-sheet-card{width:min(520px,100%);background:linear-gradient(160deg,#1c1810,#0e0e0e);border:1px solid #5a4925;border-radius:18px;padding:18px;box-shadow:0 20px 50px #000c;transform:translateY(20px);transition:transform .25s}
@@ -80,10 +89,72 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 .prize-banner .prize-kicker{font-size:10px;letter-spacing:2px;color:#f0d58d;font-weight:800;margin-bottom:6px}
 .prize-banner .prize-title{font-size:15px;font-weight:900;color:#f6f2e9;line-height:1.35}
 .prize-banner .prize-sub{font-size:12px;color:#c2bba9;margin-top:6px;line-height:1.45}
-#result .result-logo{width:min(78%,340px);margin:0 auto 10px;display:block;filter:drop-shadow(0 6px 18px #0009)}
-#result .prize-banner{animation:fadeUp .7s .55s both}
-.panel,.result-panel{backdrop-filter:blur(8px);background:linear-gradient(145deg,#1b1b1be8,#111111f0)!important}
+#result .prize-banner{animation:fadeUp .7s .55s both;max-width:100%}
+.panel{backdrop-filter:blur(8px);background:linear-gradient(145deg,#1b1b1be8,#111111f0)!important}
+.result-sheet{backdrop-filter:blur(8px)}
+.prize-banner .prize-title,.prize-banner .prize-sub,.rank-desc,.rank-title{overflow-wrap:break-word;max-width:100%}
+.breakdown{width:100%;min-width:0}
+.breakdown .row-item{min-width:0;gap:10px}
+.breakdown .row-item span{min-width:0}
+.breakdown .row-item b{flex:none}
 #game .panel{background:linear-gradient(145deg,#1b1b1bf2,#0e0e0ef5)!important}
+
+/* Small phones 320–374 */
+@media(max-width:374px){
+  .wrap{padding:16px 12px calc(28px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .top{letter-spacing:1px;font-size:11px;gap:8px}
+  .pill{letter-spacing:.4px;white-space:nowrap;padding:6px 8px}
+  .result-sheet{padding:14px 12px 12px;border-radius:16px}
+  #result .result-hero{gap:5px;padding-bottom:10px}
+  #result .result-logo{width:min(62%,168px)}
+  #result .result-brand{font-size:clamp(10px,3.1vw,12px);letter-spacing:.1em}
+  #result .result-title{font-size:clamp(22px,7.2vw,28px)}
+  #result .result-kicker{font-size:clamp(10px,2.7vw,12px);letter-spacing:.2em}
+  .score-reveal,#result.rank-new .score-reveal{font-size:clamp(40px,12vw,52px)}
+  .rank-title{font-size:clamp(22px,6.6vw,28px)}
+  .rank-desc{font-size:13px}
+  .rank-badge{width:72px;height:72px;font-size:32px}
+  .prize-banner{padding:12px}
+  .prize-banner .prize-title{font-size:13px}
+  .prize-banner .prize-sub{font-size:11px}
+  .breakdown .row-item{font-size:12px;padding:10px 12px}
+  .share-actions .btn{font-size:13px;padding:13px 10px}
+}
+/* Standard phones 375–430 */
+@media(min-width:375px) and (max-width:430px){
+  .top{letter-spacing:1.5px;font-size:12px;gap:8px}
+  .pill{letter-spacing:.5px;white-space:nowrap}
+  .result-sheet{padding:16px 14px 14px}
+  #result .result-logo{width:min(64%,196px)}
+  #result .result-title{font-size:clamp(26px,7.2vw,32px)}
+  .score-reveal,#result.rank-new .score-reveal{font-size:clamp(46px,12vw,60px)}
+  .rank-title{font-size:clamp(24px,6.6vw,32px)}
+  .rank-badge{width:80px;height:80px;font-size:36px}
+  .share-actions .btn{font-size:14px}
+}
+/* Large phones 431–599 */
+@media(min-width:431px) and (max-width:599px){
+  .result-sheet{padding:18px 18px 16px}
+  #result .result-logo{width:min(58%,230px)}
+  #result .result-title{font-size:clamp(30px,6vw,38px)}
+  .score-reveal,#result.rank-new .score-reveal{font-size:clamp(52px,11vw,68px)}
+  .rank-title{font-size:clamp(28px,5.4vw,36px)}
+  .rank-badge{width:88px;height:88px;font-size:40px}
+}
+/* Desktop 600+ */
+@media(min-width:600px){
+  .wrap{padding-top:30px}
+  .hero{padding-top:58px}
+  .panel{padding:28px}
+  .result-sheet{padding:26px 28px 22px}
+  #result .result-hero{padding-bottom:18px;gap:8px}
+  #result .result-logo{width:min(48%,250px)}
+  #result .result-brand{font-size:14px}
+  #result .result-title{font-size:42px}
+  #result .result-kicker{font-size:13px}
+  .score-reveal,#result.rank-new .score-reveal{font-size:72px}
+  .rank-title{font-size:36px}
+}
 
 </style></head><body><div class="page-bg" aria-hidden="true"></div><main class="wrap">
 <div class="top"><span>YEW SPACE × BIGBANG</span><span class="pill">VIP CHALLENGE</span></div>
@@ -121,12 +192,13 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 </div>
 </section>
 <section id="result" class="hidden">
-<div class="result-hero">
+<article class="result-sheet">
+<header class="result-hero">
 <img src="assets/yew-space-logo.png" alt="YEW'S SPACE" class="result-logo">
-<div class="crown" id="resultCrown">♛</div>
-<div class="sub">QUIZ COMPLETED</div>
-<h1>YOUR VIP<br><span class="gold">RANK</span></h1>
-</div>
+<p class="result-brand">YEW'S SPACE × BIGBANG</p>
+<h1 class="result-title">VIP CHALLENGE</h1>
+<p class="result-kicker">RESULT CARD</p>
+</header>
 <div class="panel result result-panel" id="resultPanel">
 <div class="rank-badge" id="rankBadge">♛</div>
 <div class="score-label">FINAL SCORE</div>
@@ -151,8 +223,9 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 </div>
 <p class="share-note">分享后请在 Instagram Stories 用 Mention sticker 标记 <a href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">@yewspace_camerarental</a>，让我们看到你的 VIP 成绩！</p>
 </div>
+</article>
 <div class="foot">THANK YOU, VIP ♛ · YEW SPACE × BIGBANG</div>
-<canvas id="shareCard" width="1080" height="1920" aria-hidden="true"></canvas>
+<div class="share-export" aria-hidden="true"><canvas id="shareCard" width="1080" height="1920"></canvas></div>
 </section>
 <div class="ig-sheet" id="igSheet" aria-hidden="true">
   <div class="ig-sheet-card">
@@ -372,12 +445,106 @@ function loadImg(src){
     img.src=src;
   });
 }
-async function drawShareCard(){
-  const data=window.__lastResult||{score:score,breakdown:breakdown,tier:getRankInfo(score)};
-  const c=$("shareCard");const ctx=c.getContext("2d");
-  const W=1080,H=1920;
-  const [bgImg,logoImg]=await Promise.all([loadImg(BRAND.bg),loadImg(BRAND.logo)]);
-  // concert background
+function shareFont(weight,size){return weight+" "+Math.round(size)+"px sans-serif"}
+function breakLines(ctx,text,maxWidth){
+  const raw=String(text||"").replace(/\r/g,"").trim();
+  if(!raw||maxWidth<=0) return [];
+  const lines=[];
+  raw.split("\n").forEach(para=>{
+    const words=para.split(/\s+/).filter(Boolean);
+    if(!words.length) return;
+    let line="";
+    const flush=()=>{if(line){lines.push(line);line=""}};
+    words.forEach(word=>{
+      if(ctx.measureText(word).width>maxWidth){
+        flush();
+        let chunk="";
+        Array.from(word).forEach(ch=>{
+          const test=chunk+ch;
+          if(chunk&&ctx.measureText(test).width>maxWidth){lines.push(chunk);chunk=ch}
+          else chunk=test;
+        });
+        line=chunk;
+        return;
+      }
+      const test=line?line+" "+word:word;
+      if(line&&ctx.measureText(test).width>maxWidth){lines.push(line);line=word}
+      else line=test;
+    });
+    flush();
+  });
+  return lines;
+}
+function drawCenteredLines(ctx,lines,x,y,lineHeight){
+  lines.forEach((ln,i)=>ctx.fillText(ln,x,y+i*lineHeight));
+  return y+lines.length*lineHeight;
+}
+function measureShareLayout(ctx,data,logoImg,profile,W){
+  const p=Object.assign({},profile);
+  const gapN=n=>Math.round(n*p.gap);
+  const margin=96;
+  const innerW=W-margin*2;
+  let y=104;
+  const logoH=logoImg?Math.round(p.logo*(logoImg.height/logoImg.width)):0;
+  const logo={x:Math.round((W-p.logo)/2),y,w:p.logo,h:logoH};
+  y+=logoH+gapN(logoH?40:12);
+  const brand={text:"YEW'S SPACE  ×  BIGBANG",size:p.brand,y};
+  y+=p.brand+gapN(16);
+  const title={text:"VIP CHALLENGE",size:p.title,y};
+  y+=p.title+gapN(12);
+  const kicker={text:"RESULT CARD",size:p.kicker,y};
+  y+=p.kicker+gapN(40);
+  const badge={cx:W/2,cy:y+p.badge,r:p.badge,glyph:(data.tier&&data.tier.badge)||"♛"};
+  y+=p.badge*2+gapN(32);
+  const label={text:"FINAL SCORE",size:p.label,y};
+  y+=p.label+gapN(12);
+  const scoreText=((data.score!=null?data.score:0)+" / 21");
+  ctx.font=shareFont(900,p.score);
+  while(p.score>56&&ctx.measureText(scoreText).width>innerW-32){p.score-=4;ctx.font=shareFont(900,p.score)}
+  const scoreBox={text:scoreText,size:p.score,y};
+  y+=p.score+gapN(20);
+  const rankText=(data.tier&&data.tier.title)||"";
+  ctx.font=shareFont(900,p.rank);
+  while(p.rank>36&&ctx.measureText(rankText).width>innerW-32){p.rank-=2;ctx.font=shareFont(900,p.rank)}
+  const rank={text:rankText,size:p.rank,y};
+  y+=p.rank+gapN(18);
+  const descText=[data.tier&&data.tier.zh,data.tier&&data.tier.en].filter(Boolean).join("\n");
+  ctx.font=shareFont(400,p.desc);
+  const descLineH=Math.round(p.desc*1.4);
+  const descLines=breakLines(ctx,descText,innerW-24);
+  const desc={lines:descLines,size:p.desc,lineH:descLineH,y};
+  y+=Math.max(descLineH,descLines.length*descLineH)+gapN(32);
+  ctx.font=shareFont(700,p.prize);
+  const prizeLines=breakLines(ctx,BRAND.prizeEn,innerW-88);
+  const prizeLineH=Math.round(p.prize*1.4);
+  const prizeH=32+Math.round(p.prize*0.9)+16+prizeLines.length*prizeLineH+28;
+  const prize={x:margin,y,w:innerW,h:prizeH,lines:prizeLines,lineH:prizeLineH,size:p.prize};
+  y+=prizeH+gapN(24);
+  const rowH=Math.round(p.row*2.2);
+  const rowsH=36+3*rowH+12;
+  const rows={
+    x:margin,y,w:innerW,h:rowsH,size:p.row,rowH,
+    items:[
+      ["Easy MC",(data.breakdown&&data.breakdown.easy||0)+" / 10"],
+      ["Hell MC",(data.breakdown&&data.breakdown.hell||0)+" / 5"],
+      ["Guess The Song",(data.breakdown&&data.breakdown.song||0)+" / 6"]
+    ]
+  };
+  y+=rowsH+gapN(40);
+  ctx.font=shareFont(800,p.tag);
+  const tagText="TAG US   "+igHandle();
+  const tag={text:tagText,size:p.tag,y,lines:breakLines(ctx,tagText,innerW-24),lineH:Math.round(p.tag*1.35)};
+  y+=tag.lines.length*tag.lineH+gapN(12);
+  ctx.font=shareFont(600,p.line);
+  const lineText="YEW'S SPACE CAMERA RENTAL  ·  capture more, carry less";
+  const line={text:lineText,size:p.line,y,lines:breakLines(ctx,lineText,innerW-24),lineH:Math.round(p.line*1.35)};
+  y+=line.lines.length*line.lineH+8;
+  return {logo,brand,title,kicker,badge,label,score:scoreBox,rank,desc,prize,rows,tag,line,bottom:y,margin};
+}
+function paintShareLayout(ctx,bgImg,logoImg,L,W,H){
+  ctx.clearRect(0,0,W,H);
+  ctx.textBaseline="top";
+  ctx.textAlign="center";
   if(bgImg){
     const scale=Math.max(W/bgImg.width,H/bgImg.height);
     const sw=bgImg.width*scale,sh=bgImg.height*scale;
@@ -387,78 +554,80 @@ async function drawShareCard(){
     g.addColorStop(0,"#2a2010");g.addColorStop(.45,"#090909");g.addColorStop(1,"#120e08");
     ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
   }
-  // dark overlay for readability
   const ov=ctx.createLinearGradient(0,0,0,H);
-  ov.addColorStop(0,"#090909dd");ov.addColorStop(.35,"#090909b0");ov.addColorStop(.7,"#090909d0");ov.addColorStop(1,"#090909f0");
+  ov.addColorStop(0,"#090909e0");ov.addColorStop(.35,"#090909b8");ov.addColorStop(.72,"#090909d4");ov.addColorStop(1,"#090909f2");
   ctx.fillStyle=ov;ctx.fillRect(0,0,W,H);
-  // gold frame
-  ctx.strokeStyle="#d8b45a";ctx.lineWidth=6;ctx.strokeRect(48,48,W-96,H-96);
-  ctx.strokeStyle="#d8b45a55";ctx.lineWidth=2;ctx.strokeRect(68,68,W-136,H-136);
-  // logo
-  if(logoImg){
-    const lw=520,lh=lw*(logoImg.height/logoImg.width);
-    ctx.drawImage(logoImg,(W-lw)/2,110,lw,lh);
-  }
-  ctx.fillStyle="#d8b45a";ctx.font="700 26px sans-serif";ctx.textAlign="center";
-  ctx.fillText("YEW'S SPACE  ×  BIGBANG",W/2,360);
-  ctx.fillStyle="#f6f2e9";ctx.font="900 58px sans-serif";
-  ctx.fillText("VIP CHALLENGE",W/2,430);
-  ctx.fillStyle="#b9aa83";ctx.font="600 24px sans-serif";
-  ctx.fillText("RESULT CARD",W/2,480);
-  // badge
-  ctx.beginPath();ctx.arc(W/2,600,78,0,Math.PI*2);
-  ctx.fillStyle="#1a1510";ctx.fill();ctx.strokeStyle="#d8b45a";ctx.lineWidth=4;ctx.stroke();
-  ctx.fillStyle="#f0d58d";ctx.font="70px serif";ctx.fillText(data.tier.badge||"♛",W/2,625);
-  // score
-  ctx.fillStyle="#b9aa83";ctx.font="700 22px sans-serif";ctx.fillText("FINAL SCORE",W/2,740);
-  ctx.fillStyle="#d8b45a";ctx.font="900 110px sans-serif";
-  ctx.fillText(data.score+" / 21",W/2,870);
-  // rank
-  ctx.fillStyle="#f0d58d";ctx.font="900 64px sans-serif";
-  ctx.fillText(data.tier.title,W/2,970);
-  ctx.fillStyle="#c2bba9";ctx.font="400 28px sans-serif";
-  wrapText(ctx,data.tier.en||"",W/2,1030,820,38);
-  // prize box
-  const px=120,py=1160,pw=840,ph=180;
-  ctx.fillStyle="#3a301dee";ctx.fillRect(px,py,pw,ph);
-  ctx.strokeStyle="#d8b45a";ctx.lineWidth=2;ctx.strokeRect(px,py,pw,ph);
-  ctx.fillStyle="#f0d58d";ctx.font="800 22px sans-serif";
-  ctx.fillText("WINNER PRIZE",W/2,py+48);
-  ctx.fillStyle="#fff";ctx.font="700 26px sans-serif";
-  wrapText(ctx,BRAND.prizeEn,W/2,py+95,760,34);
-  // breakdown
-  const bx=140,by=1380,bw=800,bh=280;
-  ctx.fillStyle="#17120acc";ctx.fillRect(bx,by,bw,bh);
-  ctx.strokeStyle="#5a4925";ctx.lineWidth=2;ctx.strokeRect(bx,by,bw,bh);
-  const rows=[
-    ["Easy MC", (data.breakdown.easy||0)+" / 10"],
-    ["Hell MC", (data.breakdown.hell||0)+" / 5"],
-    ["Guess The Song", (data.breakdown.song||0)+" / 6"]
-  ];
-  rows.forEach((row,i)=>{
-    const y=by+60+i*70;
-    ctx.fillStyle="#a7a7a7";ctx.font="600 26px sans-serif";ctx.textAlign="left";
-    ctx.fillText(row[0],bx+48,y);
-    ctx.fillStyle="#d8b45a";ctx.font="800 30px sans-serif";ctx.textAlign="right";
-    ctx.fillText(row[1],bx+bw-48,y);
+  if(logoImg&&L.logo.h) ctx.drawImage(logoImg,L.logo.x,L.logo.y,L.logo.w,L.logo.h);
+  ctx.fillStyle="#d8b45a";ctx.font=shareFont(700,L.brand.size);
+  ctx.fillText(L.brand.text,W/2,L.brand.y);
+  ctx.fillStyle="#f6f2e9";ctx.font=shareFont(900,L.title.size);
+  ctx.fillText(L.title.text,W/2,L.title.y);
+  ctx.fillStyle="#b9aa83";ctx.font=shareFont(700,L.kicker.size);
+  ctx.fillText(L.kicker.text,W/2,L.kicker.y);
+  ctx.beginPath();ctx.arc(L.badge.cx,L.badge.cy,L.badge.r,0,Math.PI*2);
+  ctx.fillStyle="#1a1510";ctx.fill();
+  ctx.strokeStyle="#d8b45a";ctx.lineWidth=4;ctx.stroke();
+  ctx.fillStyle="#f0d58d";ctx.font=Math.round(L.badge.r*1.05)+"px serif";
+  ctx.textBaseline="middle";
+  ctx.fillText(L.badge.glyph,L.badge.cx,L.badge.cy+1);
+  ctx.textBaseline="top";
+  ctx.fillStyle="#b9aa83";ctx.font=shareFont(700,L.label.size);
+  ctx.fillText(L.label.text,W/2,L.label.y);
+  ctx.fillStyle="#d8b45a";ctx.font=shareFont(900,L.score.size);
+  ctx.fillText(L.score.text,W/2,L.score.y);
+  ctx.fillStyle="#f0d58d";ctx.font=shareFont(900,L.rank.size);
+  ctx.fillText(L.rank.text,W/2,L.rank.y);
+  ctx.fillStyle="#c2bba9";ctx.font=shareFont(400,L.desc.size);
+  drawCenteredLines(ctx,L.desc.lines,W/2,L.desc.y,L.desc.lineH);
+  const pz=L.prize;
+  ctx.fillStyle="#3a301df2";ctx.fillRect(pz.x,pz.y,pz.w,pz.h);
+  ctx.strokeStyle="#d8b45a";ctx.lineWidth=2;ctx.strokeRect(pz.x,pz.y,pz.w,pz.h);
+  ctx.fillStyle="#f0d58d";ctx.font=shareFont(800,Math.max(18,pz.size-4));
+  ctx.fillText("WINNER PRIZE",W/2,pz.y+24);
+  ctx.fillStyle="#ffffff";ctx.font=shareFont(700,pz.size);
+  drawCenteredLines(ctx,pz.lines,W/2,pz.y+24+Math.round(pz.size*0.9)+16,pz.lineH);
+  const rw=L.rows;
+  ctx.fillStyle="#17120ae6";ctx.fillRect(rw.x,rw.y,rw.w,rw.h);
+  ctx.strokeStyle="#5a4925";ctx.lineWidth=2;ctx.strokeRect(rw.x,rw.y,rw.w,rw.h);
+  rw.items.forEach((row,i)=>{
+    const ry=rw.y+28+i*rw.rowH;
+    ctx.textAlign="left";ctx.fillStyle="#a7a7a7";ctx.font=shareFont(600,rw.size);
+    ctx.fillText(row[0],rw.x+36,ry);
+    ctx.textAlign="right";ctx.fillStyle="#d8b45a";ctx.font=shareFont(800,rw.size+2);
+    ctx.fillText(row[1],rw.x+rw.w-36,ry);
   });
   ctx.textAlign="center";
-  // IG tag callout on card
-  ctx.fillStyle="#d8b45a";ctx.font="800 28px sans-serif";
-  ctx.fillText("TAG US  "+igHandle(),W/2,H-160);
-  ctx.fillStyle="#b9aa83";ctx.font="600 20px sans-serif";
-  ctx.fillText("YEW'S SPACE CAMERA RENTAL · capture more, carry less",W/2,H-110);
-  return c;
+  ctx.fillStyle="#d8b45a";ctx.font=shareFont(800,L.tag.size);
+  drawCenteredLines(ctx,L.tag.lines,W/2,L.tag.y,L.tag.lineH);
+  ctx.fillStyle="#b9aa83";ctx.font=shareFont(600,L.line.size);
+  drawCenteredLines(ctx,L.line.lines,W/2,L.line.y,L.line.lineH);
+  ctx.strokeStyle="#d8b45a";ctx.lineWidth=6;ctx.strokeRect(48,48,W-96,H-96);
+  ctx.strokeStyle="#d8b45a55";ctx.lineWidth=2;ctx.strokeRect(68,68,W-136,H-136);
 }
-function wrapText(ctx,text,x,y,maxWidth,lineHeight){
-  const words=String(text).split(" ");
-  let line="",yy=y;
-  for(let n=0;n<words.length;n++){
-    const test=line+words[n]+" ";
-    if(ctx.measureText(test).width>maxWidth && n>0){ctx.fillText(line,x,yy);line=words[n]+" ";yy+=lineHeight}
-    else line=test;
+async function drawShareCard(){
+  const data=window.__lastResult||{score:score,breakdown:breakdown,tier:getRankInfo(score)};
+  const c=$("shareCard");
+  const W=1080,H=1920;
+  c.width=W;c.height=H;
+  const ctx=c.getContext("2d");
+  const [bgImg,logoImg]=await Promise.all([loadImg(BRAND.bg),loadImg(BRAND.logo)]);
+  const profiles=[
+    {logo:440,brand:30,title:72,kicker:26,badge:62,label:22,score:104,rank:64,desc:32,prize:28,row:28,tag:30,line:22,gap:1},
+    {logo:380,brand:26,title:60,kicker:24,badge:54,label:20,score:90,rank:54,desc:28,prize:26,row:26,tag:26,line:20,gap:.86},
+    {logo:320,brand:24,title:50,kicker:22,badge:48,label:18,score:76,rank:46,desc:24,prize:22,row:24,tag:24,line:18,gap:.72}
+  ];
+  const limit=H-80;
+  let chosen=null;
+  for(const profile of profiles){
+    const layout=measureShareLayout(ctx,data,logoImg,profile,W);
+    if(layout.bottom<=limit){chosen=layout;break}
   }
-  ctx.fillText(line,x,yy);
+  if(!chosen){
+    const tight=Object.assign({},profiles[2],{gap:.58,desc:20,logo:280,title:44,score:68,rank:40,badge:42});
+    chosen=measureShareLayout(ctx,data,logoImg,tight,W);
+  }
+  paintShareLayout(ctx,bgImg,logoImg,chosen,W,H);
+  return c;
 }
 function downloadShareBlob(blob){
   const a=document.createElement("a");

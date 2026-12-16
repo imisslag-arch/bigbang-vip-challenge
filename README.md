@@ -22,7 +22,7 @@ YEW SPACE × BIGBANG offline-friendly VIP quiz (21 questions).
 | 14–19 | SENIOR VIP |
 | 20–21 | TRUE VIP |
 
-Winner prize (campaign): free sponsored **vivo X500 Pro Max** during BIGBANG concerts (YEW'S SPACE).
+Winner prize (campaign): free sponsored \*\*rent\*\* of a \*\*vivo X500 Pro Max\*\* during BIGBANG concerts (YEW'S SPACE).
 
 ## Local run
 

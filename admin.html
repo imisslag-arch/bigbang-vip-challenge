@@ -26,6 +26,11 @@ th,td{padding:8px;border-bottom:1px solid #ffffff14;text-align:left;vertical-ali
 .hidden{display:none}
 .err{color:#ef8585}
 .detail{margin-top:12px}
+.quiet{color:#b9aa83;font-size:13px;font-weight:700;text-decoration:none}
+.advanced{margin-top:14px}
+.advanced summary{cursor:pointer;color:#b9aa83;font-weight:800}
+.status-unused{color:#f0d58d;font-weight:800}
+.status-redeemed{color:#8dcea8;font-weight:800}
 </style>
 </head>
 <body>
@@ -49,6 +54,7 @@ th,td{padding:8px;border-bottom:1px solid #ffffff14;text-align:left;vertical-ali
 <h2 class="gold">TOP 10 RANKINGS</h2>
 <p>Completed Main Challenge results. Higher score, then shorter time, then earlier completion. Phone numbers stay in this dashboard.</p>
 <div style="overflow:auto"><table><thead><tr><th>Rank</th><th>Nickname</th><th>Score</th><th>Ranking Tier</th><th>Completion Time</th><th>Completion Date</th><th>Phone Number</th></tr></thead><tbody id="rankings"></tbody></table></div>
+<p><a class="quiet" href="leaderboard.html" target="_blank" rel="noopener">Leaderboard demo</a></p>
 </div>
 <div class="panel">
 <h2 class="gold">PLAYER MANAGEMENT</h2>
@@ -59,20 +65,24 @@ th,td{padding:8px;border-bottom:1px solid #ffffff14;text-align:left;vertical-ali
 <div><label for="sort">Sort</label><select id="sort"><option value="recent">Recent</option><option value="score">Score</option><option value="time">Completion time</option></select></div>
 </div>
 <p><button id="searchBtn" type="button">Search</button> <a class="linkbtn" href="/api/admin/export.csv">Export CSV</a></p>
-<div style="overflow:auto"><table><thead><tr><th>Nickname</th><th>Phone</th><th>VIP WARM-UP</th><th>Main Challenge</th><th>Score</th><th>Ranking Tier</th><th>Time</th><th>Voucher</th><th></th></tr></thead><tbody id="players"></tbody></table></div>
+<div style="overflow:auto"><table><thead><tr><th>Nickname</th><th>Phone</th><th>VIP WARM-UP</th><th>Main Challenge</th><th>Score</th><th>Ranking Tier</th><th>Time</th><th>Voucher</th><th>Marketing</th><th></th></tr></thead><tbody id="players"></tbody></table></div>
 </div>
 <div class="panel">
 <h2 class="gold">VOUCHER MANAGEMENT</h2>
-<p>RM20 voucher is eligible only after THE MAIN CHALLENGE is completed. Mark CLAIMED after staff confirm the Instagram Story, the @yewspace_camerarental tag, and the WhatsApp message. The site cannot check the Story.</p>
+<p>Find the customer, check that the RM20 voucher is UNUSED, then mark it REDEEMED at the counter. A voucher is redeemed only when staff press the button.</p>
 <div class="row">
-<div><label for="voucherFilter">Voucher status</label><select id="voucherFilter"><option value="all">All</option><option value="pending">Pending</option><option value="claimed">Claimed</option></select></div>
+<div><label for="voucherFilter">Voucher status</label><select id="voucherFilter"><option value="all">All</option><option value="pending">Unused</option><option value="claimed">Redeemed</option></select></div>
 </div>
-<p><button id="voucherBtn" type="button">Show vouchers</button> <a class="linkbtn" id="voucherExport" href="/api/admin/vouchers.csv">Export voucher CSV</a></p>
+<p><button id="voucherBtn" type="button">Find vouchers</button> <a class="quiet" id="voucherExport" href="/api/admin/vouchers.csv">Export voucher CSV</a></p>
 <p id="voucherMsg"></p>
-<div style="overflow:auto"><table><thead><tr><th>Nickname</th><th>Phone Number</th><th>Score</th><th>Completion Date</th><th>Voucher Status</th><th>Claim Date</th><th></th></tr></thead><tbody id="vouchers"></tbody></table></div>
+<div style="overflow:auto"><table><thead><tr><th>Nickname</th><th>Phone Number</th><th>Score</th><th>Completion Date</th><th>Voucher Status</th><th>Redeemed At</th><th></th></tr></thead><tbody id="vouchers"></tbody></table></div>
 </div>
 <div id="detail" class="panel detail hidden"></div>
-<div class="panel detail"><h2>Audit log</h2><div id="audit"></div></div>
+<div class="panel">
+<h2 class="gold">AUDIT LOG</h2>
+<button id="auditToggle" class="secondary" type="button">Show audit log</button>
+<div id="audit" class="hidden"></div>
+</div>
 </section>
 </main>
 <script>
@@ -104,7 +114,10 @@ function stageText(status){
 }
 function voucherText(player){
   if(!player.eligible) return "Not eligible";
-  return player.voucher_status==="claimed"?"CLAIMED":"PENDING";
+  return player.voucher_status==="claimed"?"REDEEMED":"UNUSED";
+}
+function staffVoucherLabel(status){
+  return status==="CLAIMED"?"REDEEMED":"UNUSED";
 }
 async function rankings(){
   const data=await api("/api/admin/rankings");
@@ -117,12 +130,12 @@ async function search(){
     const buttons=[];
     if(player.warmup) buttons.push('<button type="button" data-id="'+esc(player.player_id)+'" data-stage="warmup">Warm-up</button>');
     if(player.main) buttons.push('<button type="button" data-id="'+esc(player.player_id)+'" data-stage="main">Main</button>');
-    return '<tr><td>'+esc(player.nickname)+'</td><td>'+esc(player.phone_display)+'</td><td>'+stageText(player.warmupStatus)+'</td><td>'+stageText(player.mainStatus)+'</td><td>'+(player.score==null?"—":player.score+"/10")+'</td><td>'+esc(player.rank_title||"—")+'</td><td>'+esc(player.elapsed_display||"—")+'</td><td>'+voucherText(player)+'</td><td>'+(buttons.join(" ")||"—")+'</td></tr>';
-  }).join("")||"<tr><td colspan='9'>No players found.</td></tr>";
+    return '<tr><td>'+esc(player.nickname)+'</td><td>'+esc(player.phone_display)+'</td><td>'+stageText(player.warmupStatus)+'</td><td>'+stageText(player.mainStatus)+'</td><td>'+(player.score==null?"—":player.score+"/10")+'</td><td>'+esc(player.rank_title||"—")+'</td><td>'+esc(player.elapsed_display||"—")+'</td><td>'+voucherText(player)+'</td><td>'+(player.marketingConsent?"Opted in":"No")+'</td><td>'+(buttons.join(" ")||"—")+'</td></tr>';
+  }).join("")||"<tr><td colspan='10'>No players found.</td></tr>";
   $("players").querySelectorAll("button").forEach(button=>button.onclick=()=>{
     const player=data.players.find(item=>item.player_id===button.dataset.id);
     const attempt=button.dataset.stage==="warmup"?player.warmup:player.main;
-    openPlayer(Object.assign({player_id:player.player_id,nickname:player.nickname,phone_display:player.phone_display},attempt));
+    openPlayer(Object.assign({player_id:player.player_id,nickname:player.nickname,phone_display:player.phone_display,marketingConsent:player.marketingConsent},attempt));
   });
 }
 async function vouchers(){
@@ -130,14 +143,16 @@ async function vouchers(){
   $("voucherExport").href="/api/admin/vouchers.csv"+(status==="all"?"":"?status="+encodeURIComponent(status));
   const data=await api("/api/admin/vouchers?status="+encodeURIComponent(status));
   $("vouchers").innerHTML=data.vouchers.map(row=>{
-    const action=row.voucherStatus==="CLAIMED"?"—":'<button type="button" data-id="'+esc(row.player_id)+'">Mark CLAIMED</button>';
-    return '<tr><td>'+esc(row.nickname)+'</td><td>'+esc(row.phone)+'</td><td>'+esc(row.score)+'/10</td><td>'+esc(row.completedAt||"—")+'</td><td>'+esc(row.voucherStatus)+'</td><td>'+esc(row.claimedAt||"—")+'</td><td>'+action+'</td></tr>';
+    const redeemed=row.voucherStatus==="CLAIMED";
+    const label=staffVoucherLabel(row.voucherStatus);
+    const action=redeemed?"—":'<button type="button" data-id="'+esc(row.player_id)+'">Mark REDEEMED</button>';
+    return '<tr><td>'+esc(row.nickname)+'</td><td>'+esc(row.phone)+'</td><td>'+esc(row.score)+'/10</td><td>'+esc(row.completedAt||"—")+'</td><td class="'+(redeemed?"status-redeemed":"status-unused")+'">'+label+'</td><td>'+esc(row.claimedAt||"—")+'</td><td>'+action+'</td></tr>';
   }).join("")||"<tr><td colspan='7'>No voucher records for this filter.</td></tr>";
   $("vouchers").querySelectorAll("button").forEach(button=>button.onclick=async()=>{
     button.disabled=true;
     try{
       await api("/api/admin/players/"+encodeURIComponent(button.dataset.id)+"/voucher",{method:"POST",body:{claimed:true}});
-      $("voucherMsg").textContent="Voucher marked CLAIMED.";
+      $("voucherMsg").textContent="Voucher marked REDEEMED.";
       await refresh();
     }catch(err){
       $("voucherMsg").textContent=err.message;
@@ -148,8 +163,12 @@ async function vouchers(){
 function openPlayer(player){
   $("detail").classList.remove("hidden");
   const scoreTotal=player.stage==="warmup"?6:10;
-  const lucky=player.stage==="warmup"?'<label>Lucky draw</label><select id="luckyEligible"><option value="false">Not eligible</option><option value="true">Eligible</option></select><label>Lucky draw winner</label><select id="luckyWinner"><option value="false">No</option><option value="true">Winner</option></select><p><button id="saveLucky" type="button">Save lucky draw</button></p>':"";
-  $("detail").innerHTML='<h2>'+esc(player.nickname)+'</h2><p>'+esc(player.phone_display)+' · '+esc(player.stage||"no attempt")+'</p><p>Started '+esc(player.started_at||"—")+'<br>Completed '+esc(player.completed_at||"—")+'<br>Score '+(player.score==null?"—":player.score+"/"+scoreTotal)+'</p>'+lucky+'<label>Voucher</label><select id="voucherClaimed"><option value="false">Not claimed</option><option value="true">Claimed / issued</option></select><p><button id="saveVoucher" type="button">Save voucher</button></p><label>Finalist</label><select id="finalistStatus"><option>none</option><option>selected</option><option>confirmed</option></select><label>Offline result</label><textarea id="offlineResult"></textarea><label>Champion</label><select id="champion"><option value="false">No</option><option value="true">Ultimate champion</option></select><p><button id="saveFinalist" type="button">Save finalist</button></p><label>Notes</label><textarea id="notes"></textarea><p><button id="savePrize" type="button">Save notes</button> <button id="resetBtn" class="secondary" type="button">Reset this stage</button></p><p class="err">Completed scores stay locked. Closing a stage does not delete a started quiz.</p>';
+  const completedMain=player.stage==="main"&&player.status==="completed";
+  const redeemed=player.voucher_status==="claimed";
+  const voucherLine=completedMain?(redeemed?"REDEEMED":"UNUSED"):"Not eligible";
+  const redeemBtn=completedMain&&!redeemed?'<p><button id="redeemBtn" type="button">Mark REDEEMED</button></p>':"";
+  const lucky=player.stage==="warmup"?'<label>Lucky draw</label><select id="luckyEligible"><option value="false">Not eligible</option><option value="true">Eligible</option></select><label>Lucky winner</label><select id="luckyWinner"><option value="false">No</option><option value="true">Winner</option></select><p><button id="saveLucky" type="button">Save lucky draw</button></p>':"";
+  $("detail").innerHTML='<h2>'+esc(player.nickname)+'</h2><p>'+esc(player.phone_display)+' · '+esc(player.stage||"no attempt")+' · Marketing: '+(player.marketingConsent?"Opted in":"No")+'</p><p>Started '+esc(player.started_at||"—")+'<br>Completed '+esc(player.completed_at||"—")+'<br>Score '+(player.score==null?"—":player.score+"/"+scoreTotal)+'</p><p>Voucher: <b class="'+(redeemed?"status-redeemed":"status-unused")+'">'+voucherLine+'</b></p>'+redeemBtn+'<p id="detailMsg"></p><details class="advanced"><summary>Advanced / Hidden Sections</summary>'+lucky+'<label>Voucher record</label><select id="voucherClaimed"><option value="false">Unused</option><option value="true">Redeemed</option></select><p><button id="saveVoucher" type="button">Save voucher record</button></p><label>Final list</label><select id="finalistStatus"><option>none</option><option>selected</option><option>confirmed</option></select><label>Offline result</label><textarea id="offlineResult"></textarea><label>Final result</label><select id="champion"><option value="false">No</option><option value="true">Ultimate champion</option></select><p><button id="saveFinalist" type="button">Save final result</button></p><label>Notes</label><textarea id="notes"></textarea><p><button id="savePrize" type="button">Save notes</button> <button id="resetBtn" class="secondary" type="button">Reset this stage</button></p><p class="err">Completed scores stay locked. Closing a stage does not delete a started quiz.</p></details>';
   if($("luckyEligible")){
     $("luckyEligible").value=Number(player.lucky_eligible)===1?"true":"false";
     $("luckyWinner").value=Number(player.lucky_winner)===1?"true":"false";
@@ -163,6 +182,19 @@ function openPlayer(player){
   $("offlineResult").value=player.offline_result||"";
   $("champion").value=Number(player.is_champion)===1?"true":"false";
   $("notes").value=player.admin_notes||"";
+  if($("redeemBtn")){
+    $("redeemBtn").onclick=async()=>{
+      $("redeemBtn").disabled=true;
+      try{
+        await api("/api/admin/players/"+encodeURIComponent(player.player_id)+"/voucher",{method:"POST",body:{claimed:true}});
+        $("detailMsg").textContent="Voucher marked REDEEMED.";
+        await refresh();
+      }catch(err){
+        $("detailMsg").textContent=err.message;
+        $("redeemBtn").disabled=false;
+      }
+    };
+  }
   $("saveVoucher").onclick=async()=>{
     await api("/api/admin/players/"+encodeURIComponent(player.player_id)+"/voucher",{method:"POST",body:{claimed:$("voucherClaimed").value==="true"}});
     await refresh();
@@ -185,7 +217,14 @@ async function audit(){
   const data=await api("/api/admin/audit");
   $("audit").innerHTML=data.entries.map(entry=>'<p><b>'+esc(entry.action)+'</b> · '+esc(entry.created_at)+' · '+esc(entry.player_id||"")+'<br>'+esc(JSON.stringify(entry.detail))+'</p>').join("")||"<p>No admin actions yet.</p>";
 }
-async function refresh(){await overview();await rankings();await search();await vouchers();await audit()}
+let auditOpen=false;
+async function refresh(){
+  await overview();
+  await rankings();
+  await search();
+  await vouchers();
+  if(auditOpen) await audit();
+}
 $("loginBtn").onclick=async()=>{
   try{
     await api("/api/admin/login",{method:"POST",body:{password:$("password").value}});
@@ -197,6 +236,12 @@ $("loginBtn").onclick=async()=>{
 $("searchBtn").onclick=search;
 $("voucherBtn").onclick=vouchers;
 $("voucherFilter").onchange=vouchers;
+$("auditToggle").onclick=async()=>{
+  auditOpen=!auditOpen;
+  $("audit").classList.toggle("hidden", !auditOpen);
+  $("auditToggle").textContent=auditOpen?"Hide audit log":"Show audit log";
+  if(auditOpen) await audit();
+};
 api("/api/admin/overview").then(()=>{$("login").classList.add("hidden");$("app").classList.remove("hidden");return refresh()}).catch(()=>{});
 </script>
 </body>

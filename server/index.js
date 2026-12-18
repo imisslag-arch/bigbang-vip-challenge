@@ -228,6 +228,8 @@ async function requireAdmin(req, res) {
   return true;
 }
 
+const EVENT_TERMS_VERSION = "2026-12-19";
+
 async function handleRegister(req, res) {
   if (limited("register:" + clientIp(req), REGISTER_LIMIT)) {
     json(res, 429, { error: "rate_limit", message: "Too many registration attempts. Please wait and try again. 登记太频繁，请稍后再试。" });
@@ -238,13 +240,17 @@ async function handleRegister(req, res) {
   if (!nick.ok) return json(res, 400, { error: "invalid_nickname", message: nick.error });
   const mobile = phone.normalizeMalaysianPhone(body.phone);
   if (!mobile.ok) return json(res, 400, { error: "invalid_phone", message: mobile.error });
+  if (body.eventTermsAccepted !== true) {
+    return json(res, 400, { error: "consent_required", message: "Please accept the Event Terms & Conditions and acknowledge the Privacy Notice." });
+  }
   const now = new Date().toISOString();
   const playerId = newId("VIP-");
   const token = crypto.randomBytes(32).toString("hex");
+  const marketing = body.marketingConsent === true ? 1 : 0;
   try {
     await db.run(
-      "INSERT INTO players (id, full_name, nickname, phone_normalized, phone_display, session_hash, consent, consent_at, created_at) VALUES (?, '', ?, ?, ?, ?, 0, ?, ?)",
-      [playerId, nick.value, mobile.normalized, mobile.display, sha256(token), now, now]
+      "INSERT INTO players (id, full_name, nickname, phone_normalized, phone_display, session_hash, consent, consent_at, created_at, event_terms_accepted, event_terms_version, event_terms_accepted_at, marketing_consent, marketing_consent_at) VALUES (?, '', ?, ?, ?, ?, 0, ?, ?, 1, ?, ?, ?, ?)",
+      [playerId, nick.value, mobile.normalized, mobile.display, sha256(token), now, now, EVENT_TERMS_VERSION, now, marketing, marketing === 1 ? now : null]
     );
   } catch (error) {
     if (db.isUniqueError(error)) {
@@ -517,7 +523,7 @@ function csvCell(value) {
   return text;
 }
 
-const DIRECTORY_SELECT = `SELECT p.id AS player_id, p.nickname, p.phone_display, p.created_at,
+const DIRECTORY_SELECT = `SELECT p.id AS player_id, p.nickname, p.phone_display, p.created_at, p.marketing_consent,
   w.status AS warmup_status, w.score AS warmup_score, w.started_at AS warmup_started_at, w.completed_at AS warmup_completed_at,
   w.elapsed_display AS warmup_time, w.lucky_eligible, w.lucky_winner,
   m.status AS main_status, m.score AS main_score, m.rank_title, m.elapsed_display, m.elapsed_seconds,
@@ -600,6 +606,7 @@ function directoryPlayer(row) {
     voucher_status: row.main_status === "completed" ? (row.voucher_status || "not_claimed") : null,
     voucher_claimed_at: row.voucher_claimed_at || null,
     eligible: row.main_status === "completed",
+    marketingConsent: Number(row.marketing_consent) === 1,
     warmup,
     main
   };
@@ -872,6 +879,8 @@ function serveStatic(req, res) {
   const url = new URL(req.url, "http://localhost");
   let rel = decodeURIComponent(url.pathname);
   if (rel === "/") rel = "/index.html";
+  if (rel === "/bigbang-vip-terms") rel = "/bigbang-vip-terms.html";
+  if (rel === "/privacy-notice") rel = "/privacy-notice.html";
   if (rel.split("/").some((part) => part.startsWith("."))) {
     res.writeHead(404);
     res.end("Not found");

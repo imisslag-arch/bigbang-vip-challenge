@@ -163,13 +163,30 @@ a.btn{display:block;text-align:center;text-decoration:none}
 }
 
 .btn:disabled{opacity:.55;cursor:not-allowed}
+.main-announce{margin:8px 0 12px;text-align:center}
+.main-announce .main-headline{margin:0;font-size:clamp(24px,6.6vw,36px);font-weight:900;letter-spacing:.01em;line-height:1.15;color:#f0d58d;text-shadow:0 0 24px #d8b45a55}
+.main-announce .main-ready{margin:8px 0 0;color:#f6f2e9;font-size:16px;line-height:1.4}
+.main-announce .main-time{margin:12px 0 0;font-size:clamp(20px,5.4vw,28px);font-weight:900;letter-spacing:.04em;line-height:1.1;color:#f0d58d}
+.reg-check a{color:#d8b45a}
+.warmup-story{display:grid;gap:14px;margin:8px 0 18px;text-align:center}
+.warmup-done{margin:0;font-size:clamp(22px,6vw,30px);font-weight:900;letter-spacing:.04em;line-height:1.15;color:#f6f2e9}
+.warmup-lead{margin:6px 0 0;color:#c2bba9;font-size:15px}
+.vip-block{padding:16px 14px;border-radius:16px;border:1px solid #5a4925;background:#120f0bcc;text-align:center}
+.vip-block p{margin:0}
+.vip-reward{border-color:#d8b45a;background:linear-gradient(160deg,#3a301de8,#120f0af2);box-shadow:0 0 28px #d8b45a33}
+.vip-kicker{font-size:11px;letter-spacing:.18em;font-weight:800;color:#f0d58d}
+.vip-reward h2{margin:8px 0;font-size:clamp(22px,6.2vw,32px);line-height:1.12;letter-spacing:.01em;color:#fff6d6}
+.vip-block .vip-copy{margin-top:8px;color:#e6dfd0;font-size:14px;line-height:1.45}
+.vip-punch{margin-top:10px!important;font-weight:800;color:#f0d58d;font-size:15px}
+.vip-actions{margin-top:10px!important;font-weight:800;letter-spacing:.08em;color:#f6f2e9;font-size:13px}
+.vip-block .btn{margin-top:14px}
+.warmup-close{margin:2px 0 0;font-size:clamp(16px,4.4vw,20px);font-weight:900;letter-spacing:.04em;color:#f0d58d}
+#result.result-warmup .warmup-hide,#result.result-warmup #shareBtn,#result.result-warmup #copyTagBtn{display:none!important}
 </style></head><body><div class="page-bg" aria-hidden="true"></div><main class="wrap">
 <div class="top"><span>YEW SPACE × BIGBANG</span><span class="pill">VIP CHALLENGE</span></div>
 <section id="home">
 <div class="hero">
 <img src="assets/yew-space-logo.png" alt="YEW'S SPACE Camera Rental" class="brandlogo">
-<div class="brand-tag">YEW'S SPACE · CAMERA RENTAL</div>
-<div class="crown">♛</div>
 <h1>BIGBANG<br><span class="gold">VIP CHALLENGE</span></h1>
 <div class="sub">你是真正的 VIP 吗？<br>ARE YOU A REAL VIP?</div>
 <div class="prize-banner">
@@ -184,16 +201,24 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <p class="note">VIP WARM-UP is 5 easy questions and 1 easy song. THE MAIN CHALLENGE is 2 easy, 3 hard, and 5 song clips.</p>
 <button class="btn" type="button" id="startWarmupBtn" disabled>VIP WARM-UP · COMING SOON</button>
 <p class="note" id="warmupLock">COMING SOON / LOCKED</p>
-<button class="btn" type="button" id="startMainBtn" disabled>THE MAIN CHALLENGE · COMING SOON</button>
-<p class="note" id="mainLock">COMING SOON / LOCKED</p>
+<div class="main-announce" id="mainAnnounce">
+<p class="main-headline">THE ULTIMATE VIP EXPERIENCE IS COMING. 👑</p>
+<p class="main-ready">Get ready for your chance to win BIG!</p>
+<p class="main-time">STARTS AT<br>12:00 PM</p>
+</div>
+<button class="btn" type="button" id="startMainBtn" disabled>THE MAIN CHALLENGE</button>
+<p class="note hidden" id="mainLock"></p>
 <button class="btn" type="button" id="showRegisterBtn">JOIN THE CHALLENGE</button>
 <div id="registerBox" class="hidden">
 <label class="reg-label" for="regNick">NICKNAME</label>
 <input id="regNick" class="answer" autocomplete="nickname" maxlength="24">
 <label class="reg-label" for="regPhone">PHONE NUMBER</label>
 <input id="regPhone" class="answer" inputmode="tel" autocomplete="tel" placeholder="012-345 6789">
+<label class="reg-check" for="regTerms"><input id="regTerms" type="checkbox"> <span>I accept the <a id="termsLink" href="/bigbang-vip-terms">Event Terms &amp; Conditions</a> and acknowledge the <a id="privacyLink" href="/privacy-notice">YEW SPACE Privacy Notice</a>.</span></label>
+<label class="reg-check" for="regMarketing"><input id="regMarketing" type="checkbox"> <span>I agree to receive future marketing and promotional messages from YEW SPACE. This is optional and is not required to join.</span></label>
+<p class="note">Read the Event Terms &amp; Conditions and the Privacy Notice before you join. Marketing messages are a separate choice.</p>
 <p id="regError" class="feedback hidden"></p>
-<button class="btn" type="button" id="regBtn">JOIN THE CHALLENGE</button>
+<button class="btn" type="button" id="regBtn" disabled>JOIN THE CHALLENGE</button>
 </div>
 <div id="stageHub" class="hidden">
 <p class="note" id="helloNick"></p>
@@ -228,6 +253,30 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <div class="score-reveal" id="score">0 / 10</div>
 <div class="rank-title" id="rank"></div>
 <div class="rank-desc" id="message"></div>
+<div id="warmupStory" class="warmup-story hidden">
+<p class="warmup-done">VIP WARM-UP COMPLETED!</p>
+<p class="warmup-lead">Your VIP journey starts here.</p>
+<section class="vip-block vip-reward">
+<p class="vip-kicker">YOUR NEXT CHANCE TO WIN</p>
+<h2>WIN A vivo X500 Pro Max RENTAL!</h2>
+<p class="vip-copy">Stand a chance to win a FREE camera rental sponsorship for the upcoming BIGBANG concert.</p>
+<p class="vip-punch">One Ultimate VIP. One unforgettable experience.</p>
+</section>
+<section class="vip-block">
+<p class="vip-kicker">SPREAD THE VIP VIBES</p>
+<p class="vip-copy">Share your result on Instagram Story.</p>
+<p class="vip-copy">Tag @yewspace_camerarental and invite your fellow VIPs to join!</p>
+<button class="btn" type="button" id="warmupShareBtn">SHARE TO IG STORY</button>
+</section>
+<section class="vip-block">
+<p class="vip-kicker">JOIN OUR INSTAGRAM CAMPAIGN</p>
+<p class="vip-copy">Check out our latest BIGBANG VIP Challenge post!</p>
+<p class="vip-actions">LIKE · SHARE · COMMENT</p>
+<p class="vip-copy">Join the campaign for a chance to win a vivo X500 Pro Max rental sponsorship!</p>
+<a class="btn" href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">VISIT OUR INSTAGRAM</a>
+</section>
+<p class="warmup-close">SEE YOU AT THE MAIN CHALLENGE. 👑</p>
+</div>
 <div class="prize-banner" id="prizeBlock">
   <div class="prize-kicker">WINNER PRIZE · 冠军赞助</div>
   <div class="prize-title">The champion can win a FREE vivo X500 Pro Max rental for the concert.</div>
@@ -249,9 +298,9 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <button class="btn secondary" type="button" id="copyTagBtn">COPY @yewspace_camerarental</button>
 <button class="btn secondary" type="button" onclick="location.reload()">HOME / 回主页</button>
 </div>
-<p class="share-note">分享后请在 Instagram Stories 用 Mention sticker 标记 <a href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">@yewspace_camerarental</a>，让我们看到你的 VIP 成绩！</p>
-<p class="share-note"><b>CHECK OUT YEW SPACE ON INSTAGRAM 📸</b><br>Follow us for more updates, exclusive promotions and upcoming activities! Share our BIGBANG post to your Story and tag @yewspace_camerarental. The lucky draw follows the rules in that post.</p>
-<a class="btn secondary" href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">VISIT OUR INSTAGRAM</a>
+<p class="share-note warmup-hide">分享后请在 Instagram Stories 用 Mention sticker 标记 <a href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">@yewspace_camerarental</a>，让我们看到你的 VIP 成绩！</p>
+<p class="share-note warmup-hide"><b>CHECK OUT YEW SPACE ON INSTAGRAM 📸</b><br>Follow us for more updates, exclusive promotions and upcoming activities! Share our BIGBANG post to your Story and tag @yewspace_camerarental. The lucky draw follows the rules in that post.</p>
+<a class="btn secondary warmup-hide" href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">VISIT OUR INSTAGRAM</a>
 </div>
 </article>
 <div class="foot">THANK YOU, VIP ♛ · YEW SPACE × BIGBANG · <a href="leaderboard.html">LEADERBOARD</a></div>
@@ -396,10 +445,13 @@ function paintStages(session){
   $("startMainBtn").classList.remove("hidden");
   $("startWarmupBtn").disabled=!warmupOpen && warm.status!=="completed" && warm.status!=="in_progress";
   $("startMainBtn").disabled=!mainOpen && main.status!=="completed" && main.status!=="in_progress";
+  const mainWaiting=main.status!=="completed"&&main.status!=="in_progress"&&!mainOpen;
   $("startWarmupBtn").textContent=stageLabel("VIP WARM-UP", warmupOpen, warm.status);
-  $("startMainBtn").textContent=stageLabel("THE MAIN CHALLENGE", mainOpen, main.status);
+  $("startMainBtn").textContent=mainWaiting?"THE MAIN CHALLENGE":stageLabel("THE MAIN CHALLENGE", mainOpen, main.status);
   $("warmupLock").textContent=warm.status==="completed"?"":(warmupOpen?"LIVE":"COMING SOON / LOCKED");
-  $("mainLock").textContent=main.status==="completed"?"":(mainOpen?"LIVE":"COMING SOON / LOCKED");
+  $("mainLock").textContent=main.status==="completed"?"":(mainOpen||main.status==="in_progress"?"LIVE":"");
+  $("mainLock").classList.toggle("hidden", !$("mainLock").textContent);
+  $("mainAnnounce").classList.toggle("hidden", !mainWaiting);
 }
 function showHub(session){
   savedSession=session;
@@ -413,20 +465,30 @@ function showHub(session){
   if(warm.status==="in_progress") beginQuiz(warm);
   else if(main.status==="in_progress") beginQuiz(main);
 }
+function syncRegButton(){
+  $("regBtn").disabled=!$("regTerms").checked;
+}
 async function submitRegistration(){
   showRegError("");
   $("regError").classList.add("hidden");
+  if(!$("regTerms").checked){
+    showRegError("Please accept the Event Terms & Conditions and acknowledge the Privacy Notice.");
+    syncRegButton();
+    return;
+  }
   const btn=$("regBtn");
   btn.disabled=true;
   try{
     await api("/api/register",{method:"POST",body:{
       nickname:$("regNick").value,
-      phone:$("regPhone").value
+      phone:$("regPhone").value,
+      eventTermsAccepted:true,
+      marketingConsent:$("regMarketing").checked===true
     }});
     await loadSession();
   }catch(err){
     showRegError(err.message||"Registration failed");
-  }finally{btn.disabled=false}
+  }finally{syncRegButton()}
 }
 async function loadSession(){
   try{
@@ -581,8 +643,11 @@ function showResult(result){
   applyRankFX(tier);
   animateScore(finalScore,total);
   $("rank").textContent=tier.title;
+  $("result").classList.toggle("result-warmup", warmup);
+  $("warmupStory").classList.toggle("hidden", !warmup);
+  $("message").classList.toggle("hidden", warmup);
   if(warmup){
-    $("message").textContent="YOU'VE COMPLETED THE VIP WARM-UP! 🖤💛\n\nThank you for joining the BIGBANG VIP Challenge!\n\nThis is just the beginning!\n\n🔥 STAY TUNED FOR THE MAIN CHALLENGE!\n\nThe real VIP test is coming next. Get ready to prove how well you know BIGBANG!\n\n🏆 Stand a chance to win a FREE vivo X500 Pro Max rental for the upcoming BIGBANG concert!\n\n📸 SPREAD THE VIP VIBES!\n\nShare your result on Instagram Story.\nTag @yewspace_camerarental.\nInvite your friends to join the challenge.\nShare our event post to spread the word!\n\nSee you at THE MAIN CHALLENGE! 👑";
+    $("message").textContent="";
   }else{
     const time=(result&&result.elapsedDisplay)||($("timer")&&$("timer").textContent)||"";
     const place=result&&result.place?"VIP RANKINGS place: "+result.place+"\n":"";
@@ -894,6 +959,7 @@ function openInstagram(){
 }
 $("next").addEventListener("click",()=>{if(!answered)submit();else nextQuestion()});
 $("shareBtn").addEventListener("click",shareResultCard);
+$("warmupShareBtn").addEventListener("click",shareResultCard);
 $("copyTagBtn").addEventListener("click",async()=>{
   const ok=await copyIgHandle();
   $("copyTagBtn").textContent=ok?"COPIED ✓ @yewspace_camerarental":"COPY FAILED";
@@ -910,6 +976,7 @@ $("igClose").addEventListener("click",closeIgSheet);
 $("igSheet").addEventListener("click",e=>{if(e.target.id==="igSheet")closeIgSheet()});
 
 $("showRegisterBtn").addEventListener("click",openRegister);
+$("regTerms").addEventListener("change",syncRegButton);
 $("regBtn").addEventListener("click",submitRegistration);
 $("startWarmupBtn").addEventListener("click",()=>{
   if(!savedSession||!savedSession.registered){openRegister();return}

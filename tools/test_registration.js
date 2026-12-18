@@ -63,8 +63,8 @@ function cookieFrom(response) {
   return raw;
 }
 
-async function register(phoneNumber, nickname) {
-  return request("POST", "/api/register", { body: { nickname, phone: phoneNumber } });
+async function register(phoneNumber, nickname, extra) {
+  return request("POST", "/api/register", { body: Object.assign({ nickname, phone: phoneNumber, eventTermsAccepted: true }, extra || {}) });
 }
 
 async function playerId(phoneNumber) {
@@ -118,7 +118,7 @@ async function main() {
   const warmupRound = quiz.buildWarmup();
   assert(warmupRound.map((question) => question.id).join(",") === "E01,E02,E03,E04,E05,bang_bang_bang", "warm-up is five fixed questions plus one fixed easy song");
   assert(warmupRound[5].playSeconds === 3 && warmupRound[5].maxPlays === 3 && warmupRound[5].type === "song", "the warm-up song is a 3-second clip with 3 plays");
-  assert(index.includes("JOIN THE CHALLENGE") && index.includes("VIP WARM-UP") && index.includes("YOU'VE COMPLETED THE VIP WARM-UP"), "public stage names and warm-up result are on the page");
+  assert(index.includes("JOIN THE CHALLENGE") && index.includes("VIP WARM-UP") && index.includes("VIP WARM-UP COMPLETED!"), "public stage names and warm-up result are on the page");
   assert(!index.includes("FULL NAME") && !index.includes("id=\"regName\""), "registration does not ask for a full name");
   const missingAudio = [];
   quiz.SONG_BANK.filter((song) => song.difficulty === "EASY" || song.difficulty === "HARD").forEach((song) => {
@@ -147,6 +147,23 @@ async function main() {
   }
   assert(badGames === 0 && selections.size > 1 && songSelections.size > 1, "100 games select 2 easy + 3 hard MC and 3 easy + 2 hard songs without duplicates");
 
+  const termsPage = await request("GET", "/bigbang-vip-terms");
+  const privacyPage = await request("GET", "/privacy-notice");
+  assert(termsPage.status === 200 && termsPage.text.includes("Event Terms") && termsPage.text.includes("vivo X500 Pro Max") && termsPage.text.includes("[COMPANY REGISTRATION NUMBER]"), "event terms page is published");
+  assert(privacyPage.status === 200 && privacyPage.text.includes("Privacy Notice") && privacyPage.text.includes("[PRIVACY CONTACT EMAIL]") && privacyPage.text.includes("marketing"), "privacy notice page is published");
+  const noConsent = await request("POST", "/api/register", { body: { nickname: "NoTerms", phone: "012-700 1001", marketingConsent: true } });
+  const noConsentRow = await db.get("SELECT id FROM players WHERE nickname = ?", ["NoTerms"]);
+  assert(noConsent.status === 400 && noConsent.json.error === "consent_required" && !noConsentRow, "registration without event consent is blocked");
+  const optedIn = await register("012-700 1002", "OptedIn", { marketingConsent: true });
+  const optedRow = await db.get("SELECT event_terms_accepted, event_terms_version, event_terms_accepted_at, marketing_consent, marketing_consent_at FROM players WHERE nickname = ?", ["OptedIn"]);
+  assert(optedIn.status === 201 && Number(optedRow.event_terms_accepted) === 1 && optedRow.event_terms_version === "2026-12-19" && optedRow.event_terms_accepted_at && Number(optedRow.marketing_consent) === 1 && optedRow.marketing_consent_at, "registration stores event consent and marketing opt-in");
+  const declined = await register("012-700 1003", "NoMarketing", { marketingConsent: false });
+  const declinedRow = await db.get("SELECT event_terms_accepted, marketing_consent, marketing_consent_at FROM players WHERE nickname = ?", ["NoMarketing"]);
+  assert(declined.status === 201 && Number(declinedRow.event_terms_accepted) === 1 && Number(declinedRow.marketing_consent) === 0 && !declinedRow.marketing_consent_at, "declining marketing still registers");
+  const legacyStamp = new Date().toISOString();
+  await db.run("INSERT INTO players (id, full_name, nickname, phone_normalized, phone_display, session_hash, consent, consent_at, created_at) VALUES ('VIP-LEGACY', '', 'LegacyFan', '60127001004', '012-700 1004', 'legacy-hash', 0, ?, ?)", [legacyStamp, legacyStamp]);
+  const legacy = await db.get("SELECT marketing_consent, event_terms_accepted, nickname FROM players WHERE id = ?", ["VIP-LEGACY"]);
+  assert(legacy && legacy.nickname === "LegacyFan" && Number(legacy.marketing_consent) === 0 && Number(legacy.event_terms_accepted) === 0, "an existing player stays accessible and is not opted in");
   const badPhone = await register("12345", "BadPhone");
   assert(badPhone.status === 400 && badPhone.json.error === "invalid_phone", "invalid phone is rejected");
   const foreignPhone = await register("+1 415 555 2671", "Foreign");
@@ -316,6 +333,12 @@ async function main() {
   assert(directory.json.players.some((player) => player.nickname === "SameNick" && player.warmupStatus === "completed" && player.mainStatus === "completed" && player.score === 0 && player.voucher_status === "not_claimed"), "player management shows warm-up, main result and voucher status");
   const directoryPhone = await request("GET", "/api/admin/directory?q=0181110003", { cookie: adminCookie });
   assert(directoryPhone.json.players.length === 1 && directoryPhone.json.players[0].nickname === "Ken" && directoryPhone.json.players[0].phone_display, "player management search finds a phone number");
+  const marketingRow = await request("GET", "/api/admin/directory?q=" + encodeURIComponent("OptedIn"), { cookie: adminCookie });
+  const declinedAdmin = await request("GET", "/api/admin/directory?q=" + encodeURIComponent("NoMarketing"), { cookie: adminCookie });
+  const legacyAdmin = await request("GET", "/api/admin/directory?q=" + encodeURIComponent("LegacyFan"), { cookie: adminCookie });
+  assert(marketingRow.json.players.length === 1 && marketingRow.json.players[0].marketingConsent === true, "admin shows a marketing opt-in");
+  assert(declinedAdmin.json.players.length === 1 && declinedAdmin.json.players[0].marketingConsent === false, "admin shows a declined marketing choice");
+  assert(legacyAdmin.json.players.length === 1 && legacyAdmin.json.players[0].marketingConsent === false, "admin can still open an existing player who has not opted in");
   const pending = await request("GET", "/api/admin/vouchers?status=pending", { cookie: adminCookie });
   const claimedList = await request("GET", "/api/admin/vouchers?status=claimed", { cookie: adminCookie });
   assert(claimed.json.claimedAt && claimedList.json.vouchers.some((row) => row.nickname === "Perfect" && row.voucherStatus === "CLAIMED" && row.claimedAt) && !pending.json.vouchers.some((row) => row.nickname === "Perfect"), "claimed vouchers leave the pending list and keep a claim time");

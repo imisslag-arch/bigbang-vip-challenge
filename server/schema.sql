@@ -11,7 +11,12 @@ CREATE TABLE IF NOT EXISTS players (
   session_hash TEXT,
   consent INTEGER NOT NULL,
   consent_at TEXT NOT NULL,
-  created_at TEXT NOT NULL
+  created_at TEXT NOT NULL,
+  event_terms_accepted INTEGER NOT NULL DEFAULT 0,
+  event_terms_version TEXT,
+  event_terms_accepted_at TEXT,
+  marketing_consent INTEGER NOT NULL DEFAULT 0,
+  marketing_consent_at TEXT
 );
 CREATE TABLE IF NOT EXISTS attempts (
   id TEXT PRIMARY KEY,

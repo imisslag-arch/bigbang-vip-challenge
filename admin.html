@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YEW SPACE Admin</title>
+<style>
+:root{--gold:#d8b45a}
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:#f6f2e9;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1100px,100%);margin:auto;padding:20px 14px 40px}
+h1{font-size:28px;margin:8px 0}
+h2{font-size:16px;letter-spacing:.04em;margin:0 0 8px}
+.gold{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.card,.panel{border:1px solid #5a4925;border-radius:14px;background:#14120f;padding:12px}
+.card b{display:block;color:var(--gold);font-size:22px}
+label{display:block;font-size:12px;color:#b9aa83;margin:8px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid #62502c;background:#0e0e0e;color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row>*{flex:1;min-width:140px}
+button,.linkbtn{border:0;border-radius:10px;padding:10px 12px;font-weight:800;background:linear-gradient(110deg,#f1d68c,#b78a34);color:#17120a;cursor:pointer}
+button.secondary{background:#28251f;color:#eee;border:1px solid #5b4b2d}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px;border-bottom:1px solid #ffffff14;text-align:left;vertical-align:top}
+.hidden{display:none}
+.err{color:#ef8585}
+.detail{margin-top:12px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="gold">YEW SPACE · ADMIN</p>
+<h1>VIP Challenge dashboard</h1>
+<section id="login">
+<label for="password">Admin password</label>
+<input id="password" type="password" autocomplete="current-password">
+<p id="loginError" class="err"></p>
+<button id="loginBtn" type="button">Sign in</button>
+</section>
+<section id="app" class="hidden">
+<div class="panel">
+<h2 class="gold">EVENT CONTROL</h2>
+<p><button id="warmupToggle" type="button">VIP WARM-UP</button> <button id="mainToggle" type="button">THE MAIN CHALLENGE</button></p>
+<p id="eventState"></p>
+</div>
+<div class="grid" id="stats"></div>
+<div class="panel">
+<h2 class="gold">TOP 10 RANKINGS</h2>
+<p>Completed Main Challenge results. Higher score, then shorter time, then earlier completion. Phone numbers stay in this dashboard.</p>
+<div style="overflow:auto"><table><thead><tr><th>Rank</th><th>Nickname</th><th>Score</th><th>Ranking Tier</th><th>Completion Time</th><th>Completion Date</th><th>Phone Number</th></tr></thead><tbody id="rankings"></tbody></table></div>
+</div>
+<div class="panel">
+<h2 class="gold">PLAYER MANAGEMENT</h2>
+<div class="row">
+<div><label for="q">Search name, nickname or phone</label><input id="q"></div>
+<div><label for="rank">Ranking</label><select id="rank"><option value="">All</option><option>NEW FAN</option><option>REAL FAN</option><option>SENIOR VIP</option><option>TRUE VIP</option></select></div>
+<div><label for="status">Status</label><select id="status"><option value="">All</option><option value="pending">Registered, not started</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div>
+<div><label for="sort">Sort</label><select id="sort"><option value="recent">Recent</option><option value="score">Score</option><option value="time">Completion time</option></select></div>
+</div>
+<p><button id="searchBtn" type="button">Search</button> <a class="linkbtn" href="/api/admin/export.csv">Export CSV</a></p>
+<div style="overflow:auto"><table><thead><tr><th>Nickname</th><th>Phone</th><th>VIP WARM-UP</th><th>Main Challenge</th><th>Score</th><th>Ranking Tier</th><th>Time</th><th>Voucher</th><th></th></tr></thead><tbody id="players"></tbody></table></div>
+</div>
+<div class="panel">
+<h2 class="gold">VOUCHER MANAGEMENT</h2>
+<p>RM20 voucher is eligible only after THE MAIN CHALLENGE is completed. Mark CLAIMED after staff confirm the Instagram Story, the @yewspace_camerarental tag, and the WhatsApp message. The site cannot check the Story.</p>
+<div class="row">
+<div><label for="voucherFilter">Voucher status</label><select id="voucherFilter"><option value="all">All</option><option value="pending">Pending</option><option value="claimed">Claimed</option></select></div>
+</div>
+<p><button id="voucherBtn" type="button">Show vouchers</button> <a class="linkbtn" id="voucherExport" href="/api/admin/vouchers.csv">Export voucher CSV</a></p>
+<p id="voucherMsg"></p>
+<div style="overflow:auto"><table><thead><tr><th>Nickname</th><th>Phone Number</th><th>Score</th><th>Completion Date</th><th>Voucher Status</th><th>Claim Date</th><th></th></tr></thead><tbody id="vouchers"></tbody></table></div>
+</div>
+<div id="detail" class="panel detail hidden"></div>
+<div class="panel detail"><h2>Audit log</h2><div id="audit"></div></div>
+</section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+async function api(path, opts){
+  const res=await fetch(path,{method:(opts&&opts.method)||"GET",headers:{"Content-Type":"application/json"},credentials:"same-origin",body:opts&&opts.body?JSON.stringify(opts.body):undefined});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok) throw new Error(data.message||"Request failed");
+  return data;
+}
+function stat(label,value){return '<div class="card"><span>'+label+'</span><b>'+value+'</b></div>'}
+async function overview(){
+  const data=await api("/api/admin/overview");
+  const fastest=data.fastestCompletion?data.fastestCompletion.completionTime+" · "+data.fastestCompletion.nickname:"—";
+  $("stats").innerHTML=stat("Registrations",data.totalRegistrations)+stat("Warm-up done",data.warmupCompletions||0)+stat("Main done",data.completedQuizzes)+stat("Highest score",data.highestScore==null?"—":data.highestScore+"/10")+stat("Fastest time",fastest)+stat("TRUE VIP",data.rankingDistribution["TRUE VIP"])+stat("SENIOR VIP",data.rankingDistribution["SENIOR VIP"])+stat("REAL FAN",data.rankingDistribution["REAL FAN"])+stat("NEW FAN",data.rankingDistribution["NEW FAN"]);
+  const event=await api("/api/admin/event");
+  $("eventState").textContent="VIP WARM-UP is "+(event.warmup?"OPEN":"CLOSED")+". THE MAIN CHALLENGE is "+(event.main?"OPEN":"CLOSED")+". Open it here when you are ready. It does not open at 12PM.";
+  $("warmupToggle").textContent=event.warmup?"Close VIP WARM-UP":"Open VIP WARM-UP";
+  $("mainToggle").textContent=event.main?"Close THE MAIN CHALLENGE":"Open THE MAIN CHALLENGE";
+  $("warmupToggle").onclick=()=>setEvent({warmup:!event.warmup});
+  $("mainToggle").onclick=()=>setEvent({main:!event.main});
+}
+async function setEvent(body){await api("/api/admin/event",{method:"POST",body});await overview()}
+function esc(value){return String(value==null?"":value).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]))}
+function stageText(status){
+  if(status==="completed") return "Completed";
+  if(status==="in_progress") return "In progress";
+  return "Not started";
+}
+function voucherText(player){
+  if(!player.eligible) return "Not eligible";
+  return player.voucher_status==="claimed"?"CLAIMED":"PENDING";
+}
+async function rankings(){
+  const data=await api("/api/admin/rankings");
+  $("rankings").innerHTML=data.rankings.map(row=>'<tr><td>'+row.place+'</td><td>'+esc(row.nickname)+'</td><td>'+esc(row.score)+'/10</td><td>'+esc(row.ranking||"—")+'</td><td>'+esc(row.completionTime||"—")+'</td><td>'+esc(row.completedAt||"—")+'</td><td>'+esc(row.phone)+'</td></tr>').join("")||"<tr><td colspan='7'>No completed Main Challenge results yet.</td></tr>";
+}
+async function search(){
+  const params=new URLSearchParams({q:$("q").value,rank:$("rank").value,status:$("status").value,sort:$("sort").value});
+  const data=await api("/api/admin/directory?"+params.toString());
+  $("players").innerHTML=data.players.map(player=>{
+    const buttons=[];
+    if(player.warmup) buttons.push('<button type="button" data-id="'+esc(player.player_id)+'" data-stage="warmup">Warm-up</button>');
+    if(player.main) buttons.push('<button type="button" data-id="'+esc(player.player_id)+'" data-stage="main">Main</button>');
+    return '<tr><td>'+esc(player.nickname)+'</td><td>'+esc(player.phone_display)+'</td><td>'+stageText(player.warmupStatus)+'</td><td>'+stageText(player.mainStatus)+'</td><td>'+(player.score==null?"—":player.score+"/10")+'</td><td>'+esc(player.rank_title||"—")+'</td><td>'+esc(player.elapsed_display||"—")+'</td><td>'+voucherText(player)+'</td><td>'+(buttons.join(" ")||"—")+'</td></tr>';
+  }).join("")||"<tr><td colspan='9'>No players found.</td></tr>";
+  $("players").querySelectorAll("button").forEach(button=>button.onclick=()=>{
+    const player=data.players.find(item=>item.player_id===button.dataset.id);
+    const attempt=button.dataset.stage==="warmup"?player.warmup:player.main;
+    openPlayer(Object.assign({player_id:player.player_id,nickname:player.nickname,phone_display:player.phone_display},attempt));
+  });
+}
+async function vouchers(){
+  const status=$("voucherFilter").value;
+  $("voucherExport").href="/api/admin/vouchers.csv"+(status==="all"?"":"?status="+encodeURIComponent(status));
+  const data=await api("/api/admin/vouchers?status="+encodeURIComponent(status));
+  $("vouchers").innerHTML=data.vouchers.map(row=>{
+    const action=row.voucherStatus==="CLAIMED"?"—":'<button type="button" data-id="'+esc(row.player_id)+'">Mark CLAIMED</button>';
+    return '<tr><td>'+esc(row.nickname)+'</td><td>'+esc(row.phone)+'</td><td>'+esc(row.score)+'/10</td><td>'+esc(row.completedAt||"—")+'</td><td>'+esc(row.voucherStatus)+'</td><td>'+esc(row.claimedAt||"—")+'</td><td>'+action+'</td></tr>';
+  }).join("")||"<tr><td colspan='7'>No voucher records for this filter.</td></tr>";
+  $("vouchers").querySelectorAll("button").forEach(button=>button.onclick=async()=>{
+    button.disabled=true;
+    try{
+      await api("/api/admin/players/"+encodeURIComponent(button.dataset.id)+"/voucher",{method:"POST",body:{claimed:true}});
+      $("voucherMsg").textContent="Voucher marked CLAIMED.";
+      await refresh();
+    }catch(err){
+      $("voucherMsg").textContent=err.message;
+      button.disabled=false;
+    }
+  });
+}
+function openPlayer(player){
+  $("detail").classList.remove("hidden");
+  const scoreTotal=player.stage==="warmup"?6:10;
+  const lucky=player.stage==="warmup"?'<label>Lucky draw</label><select id="luckyEligible"><option value="false">Not eligible</option><option value="true">Eligible</option></select><label>Lucky draw winner</label><select id="luckyWinner"><option value="false">No</option><option value="true">Winner</option></select><p><button id="saveLucky" type="button">Save lucky draw</button></p>':"";
+  $("detail").innerHTML='<h2>'+esc(player.nickname)+'</h2><p>'+esc(player.phone_display)+' · '+esc(player.stage||"no attempt")+'</p><p>Started '+esc(player.started_at||"—")+'<br>Completed '+esc(player.completed_at||"—")+'<br>Score '+(player.score==null?"—":player.score+"/"+scoreTotal)+'</p>'+lucky+'<label>Voucher</label><select id="voucherClaimed"><option value="false">Not claimed</option><option value="true">Claimed / issued</option></select><p><button id="saveVoucher" type="button">Save voucher</button></p><label>Finalist</label><select id="finalistStatus"><option>none</option><option>selected</option><option>confirmed</option></select><label>Offline result</label><textarea id="offlineResult"></textarea><label>Champion</label><select id="champion"><option value="false">No</option><option value="true">Ultimate champion</option></select><p><button id="saveFinalist" type="button">Save finalist</button></p><label>Notes</label><textarea id="notes"></textarea><p><button id="savePrize" type="button">Save notes</button> <button id="resetBtn" class="secondary" type="button">Reset this stage</button></p><p class="err">Completed scores stay locked. Closing a stage does not delete a started quiz.</p>';
+  if($("luckyEligible")){
+    $("luckyEligible").value=Number(player.lucky_eligible)===1?"true":"false";
+    $("luckyWinner").value=Number(player.lucky_winner)===1?"true":"false";
+    $("saveLucky").onclick=async()=>{
+      await api("/api/admin/players/"+encodeURIComponent(player.player_id)+"/lucky",{method:"POST",body:{eligible:$("luckyEligible").value==="true",winner:$("luckyWinner").value==="true"}});
+      await refresh();
+    };
+  }
+  $("voucherClaimed").value=player.voucher_status==="claimed"?"true":"false";
+  $("finalistStatus").value=player.finalist_status||"none";
+  $("offlineResult").value=player.offline_result||"";
+  $("champion").value=Number(player.is_champion)===1?"true":"false";
+  $("notes").value=player.admin_notes||"";
+  $("saveVoucher").onclick=async()=>{
+    await api("/api/admin/players/"+encodeURIComponent(player.player_id)+"/voucher",{method:"POST",body:{claimed:$("voucherClaimed").value==="true"}});
+    await refresh();
+  };
+  $("saveFinalist").onclick=async()=>{
+    await api("/api/admin/players/"+encodeURIComponent(player.player_id)+"/finalist",{method:"POST",body:{finalistStatus:$("finalistStatus").value,offlineResult:$("offlineResult").value,champion:$("champion").value==="true"}});
+    await refresh();
+  };
+  $("savePrize").onclick=async()=>{
+    await api("/api/admin/players/"+encodeURIComponent(player.player_id)+"/prize",{method:"POST",body:{prizeEligible:Number(player.is_champion)===1,winnerStatus:Number(player.is_champion)===1?"winner":"none",contactStatus:player.contact_status||"not_contacted",notes:$("notes").value}});
+    await refresh();
+  };
+  $("resetBtn").onclick=async()=>{
+    if(!confirm("Reset this stage? This is written to the audit log.")) return;
+    await api("/api/admin/players/"+encodeURIComponent(player.player_id)+"/reset",{method:"POST",body:{stage:player.stage||"main"}});
+    await refresh();
+  };
+}
+async function audit(){
+  const data=await api("/api/admin/audit");
+  $("audit").innerHTML=data.entries.map(entry=>'<p><b>'+esc(entry.action)+'</b> · '+esc(entry.created_at)+' · '+esc(entry.player_id||"")+'<br>'+esc(JSON.stringify(entry.detail))+'</p>').join("")||"<p>No admin actions yet.</p>";
+}
+async function refresh(){await overview();await rankings();await search();await vouchers();await audit()}
+$("loginBtn").onclick=async()=>{
+  try{
+    await api("/api/admin/login",{method:"POST",body:{password:$("password").value}});
+    $("login").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    await refresh();
+  }catch(err){$("loginError").textContent=err.message}
+};
+$("searchBtn").onclick=search;
+$("voucherBtn").onclick=vouchers;
+$("voucherFilter").onchange=vouchers;
+api("/api/admin/overview").then(()=>{$("login").classList.add("hidden");$("app").classList.remove("hidden");return refresh()}).catch(()=>{});
+</script>
+</body>
+</html>

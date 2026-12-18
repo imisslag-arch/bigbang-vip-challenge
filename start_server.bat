@@ -1,7 +1,7 @@
 @echo off
 setlocal
 cd /d "%~dp0"
-echo Starting BIGBANG VIP CHALLENGE on http://localhost:8000
+echo Starting BIGBANG VIP CHALLENGE on http://localhost:8780
 echo Keep this window open. Press Ctrl+C to stop.
 echo.
 where node >nul 2>nul
@@ -10,6 +10,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-start "" http://localhost:8000
-npx --yes serve -l 8000 .
+start "" http://localhost:8780
+node server/index.js
 endlocal

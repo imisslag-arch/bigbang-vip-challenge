@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIGBANG VIP RANKINGS</title>
+<style>
+:root{--gold:#d8b45a}
+*{box-sizing:border-box}
+body{margin:0;color:#f6f2e9;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#090909}
+.page-bg{position:fixed;inset:0;background:#090909 url("assets/concert-bg.png") center/cover no-repeat}
+.page-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#090909e6,#090909d0 40%,#090909f2)}
+.wrap{position:relative;z-index:1;width:min(860px,100%);margin:auto;padding:22px 16px 48px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--gold);letter-spacing:2px;font-size:12px;font-weight:800}
+a{color:var(--gold);text-decoration:none}
+h1{font-size:clamp(32px,8vw,52px);line-height:.95;margin:18px 0 8px}
+.sub{color:#c2bba9;line-height:1.5}
+.panel{margin-top:18px;border:1px solid #d8b45a;border-radius:18px;background:#12100ce6;overflow:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #ffffff14;white-space:nowrap}
+th{color:#b9aa83;font-size:11px;letter-spacing:1px}
+td{font-size:15px}
+.place{color:var(--gold);font-weight:800}
+.empty{padding:28px;text-align:center;color:#aaa}
+</style>
+</head>
+<body>
+<div class="page-bg" aria-hidden="true"></div>
+<main class="wrap">
+<div class="top"><a href="index.html">YEW SPACE × BIGBANG</a><span>PUBLIC BOARD</span></div>
+<h1>VIP<br><span style="color:var(--gold)">RANKINGS</span></h1>
+<p class="sub">Highest score first. If the score is tied, the faster finish ranks higher. Nicknames only.</p>
+<div class="panel">
+<table>
+<thead><tr><th>RANK</th><th>NICKNAME</th><th>SCORE</th><th>FAN RANKING</th><th>TIME</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<p id="empty" class="empty hidden">No completed results yet.</p>
+</div>
+</main>
+<script>
+const empty=document.getElementById("empty");
+function draw(entries){
+  const body=document.getElementById("rows");
+  body.innerHTML="";
+  empty.classList.toggle("hidden",entries.length>0);
+  empty.style.display=entries.length?"none":"block";
+  entries.forEach(row=>{
+    const tr=document.createElement("tr");
+    [row.place,row.nickname,row.score+"/10",row.ranking,row.completionTime].forEach((value,index)=>{
+      const td=document.createElement("td");
+      td.textContent=value;
+      if(index===0) td.className="place";
+      tr.appendChild(td);
+    });
+    body.appendChild(tr);
+  });
+}
+async function load(){
+  const res=await fetch("/api/leaderboard",{cache:"no-store"});
+  const data=await res.json();
+  draw(data.entries||[]);
+}
+load();
+setInterval(load,15000);
+</script>
+</body>
+</html>

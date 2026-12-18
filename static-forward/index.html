@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIGBANG VIP Challenge</title>
+<script>
+(function () {
+  var target = "https://bigbang-vip-app.onrender.com";
+  if (location.hostname === "bigbang-vip-app.onrender.com") return;
+  location.replace(target + location.pathname + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<p><a id="go" href="https://bigbang-vip-app.onrender.com/">Continue to the BIGBANG VIP Challenge</a></p>
+<script>
+document.getElementById("go").href = "https://bigbang-vip-app.onrender.com" + location.pathname + location.search + location.hash;
+</script>
+</body>
+</html>

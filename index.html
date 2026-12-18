@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="description" content="YEW SPACE × BIGBANG VIP Challenge — 21-question quiz for VIPs. Play on phone.">
+<meta name="description" content="YEW SPACE × BIGBANG VIP Challenge — 10-question quiz for VIPs. Play on phone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/yew-space-logo.png">
 <title>BIGBANG VIP QUIZ</title>
@@ -98,6 +98,12 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 .breakdown .row-item span{min-width:0}
 .breakdown .row-item b{flex:none}
 #game .panel{background:linear-gradient(145deg,#1b1b1bf2,#0e0e0ef5)!important}
+.reg-label{display:block;margin:12px 0 6px;font-size:12px;letter-spacing:1px;color:#b9aa83;font-weight:800}
+.reg-check{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.45;color:#c2bba9;margin:14px 0}
+.reg-check input{width:auto;margin-top:3px}
+.foot a{color:#d8b45a;text-decoration:none}
+a.btn{display:block;text-align:center;text-decoration:none}
+#game .timerline strong{min-width:4.8ch;font-variant-numeric:tabular-nums}
 
 /* Small phones 320–374 */
 @media(max-width:374px){
@@ -156,6 +162,7 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
   .rank-title{font-size:36px}
 }
 
+.btn:disabled{opacity:.55;cursor:not-allowed}
 </style></head><body><div class="page-bg" aria-hidden="true"></div><main class="wrap">
 <div class="top"><span>YEW SPACE × BIGBANG</span><span class="pill">VIP CHALLENGE</span></div>
 <section id="home">
@@ -167,21 +174,37 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 <div class="sub">你是真正的 VIP 吗？<br>ARE YOU A REAL VIP?</div>
 <div class="prize-banner">
   <div class="prize-kicker">WINNER PRIZE · 冠军赞助</div>
-  <div class="prize-title">Winner gets FOC phone rental — vivo X500 Pro Max during BIGBANG concerts!</div>
-  <div class="prize-sub">FOC phone rental · 演唱会期间免费手机租借 vivo X500 Pro Max · Powered by YEW'S SPACE Camera Rental</div>
+  <div class="prize-title">The champion can win a FREE vivo X500 Pro Max rental for the BIGBANG concert.</div>
+  <div class="prize-sub">Sponsored rental only. This is not a phone giveaway. Powered by YEW'S SPACE Camera Rental</div>
 </div>
 </div>
 <div class="panel">
-<div class="stats"><div class="stat"><b>10</b><span>EASY</span></div><div class="stat"><b>5</b><span>HELL</span></div><div class="stat"><b>6</b><span>GUESS SONG</span></div></div>
-<p class="sub">21 题终极 VIP 挑战 · 每局随机抽题</p>
-<p class="note">简单题 10 题、地狱题 5 题、猜歌 6 首。猜歌前三题可重听最多 3 次；最后三题可播放 2 次。每局歌曲不重复。</p>
-<button class="btn" onclick="startGame()">START QUIZ / 开始挑战</button>
-</div><div class="foot">MADE FOR BIGBANG VIPs · LOCAL OFFLINE QUIZ</div>
+<div class="stats"><div class="stat"><b>2</b><span>EASY</span></div><div class="stat"><b>3</b><span>HARD</span></div><div class="stat"><b>5</b><span>GUESS SONG</span></div></div>
+<p class="sub">VIP WARM-UP · then THE MAIN CHALLENGE</p>
+<p class="note">VIP WARM-UP is 5 easy questions and 1 easy song. THE MAIN CHALLENGE is 2 easy, 3 hard, and 5 song clips.</p>
+<button class="btn" type="button" id="startWarmupBtn" disabled>VIP WARM-UP · COMING SOON</button>
+<p class="note" id="warmupLock">COMING SOON / LOCKED</p>
+<button class="btn" type="button" id="startMainBtn" disabled>THE MAIN CHALLENGE · COMING SOON</button>
+<p class="note" id="mainLock">COMING SOON / LOCKED</p>
+<button class="btn" type="button" id="showRegisterBtn">JOIN THE CHALLENGE</button>
+<div id="registerBox" class="hidden">
+<label class="reg-label" for="regNick">NICKNAME</label>
+<input id="regNick" class="answer" autocomplete="nickname" maxlength="24">
+<label class="reg-label" for="regPhone">PHONE NUMBER</label>
+<input id="regPhone" class="answer" inputmode="tel" autocomplete="tel" placeholder="012-345 6789">
+<p id="regError" class="feedback hidden"></p>
+<button class="btn" type="button" id="regBtn">JOIN THE CHALLENGE</button>
+</div>
+<div id="stageHub" class="hidden">
+<p class="note" id="helloNick"></p>
+</div>
+<a class="btn secondary" href="leaderboard.html">VIP RANKINGS</a>
+</div><div class="foot">MADE FOR BIGBANG VIPs · BOOTH QUIZ</div>
 </section>
 <section id="game" class="hidden">
 <div class="panel">
-<div class="qmeta"><span id="phase">EASY ROUND</span><span id="counter">01 / 21</span></div>
-<div class="timerline"><span>TIME LEFT</span><strong id="timer">15</strong><span>SEC</span></div>
+<div class="qmeta"><span id="phase">EASY ROUND</span><span id="counter">01 / 10</span></div>
+<div class="timerline" id="timerLine"><span>TIME</span><strong id="timer">00:00</strong></div>
 <div class="progress"><div id="bar"></div></div>
 <div class="qtext" id="qzh"></div><div class="en" id="qen"></div>
 <div id="choices"></div>
@@ -197,34 +220,41 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 <img src="assets/yew-space-logo.png" alt="YEW'S SPACE" class="result-logo">
 <p class="result-brand">YEW'S SPACE × BIGBANG</p>
 <h1 class="result-title">VIP CHALLENGE</h1>
-<p class="result-kicker">RESULT CARD</p>
+<p class="result-kicker">YOUR VIP RESULT</p>
 </header>
 <div class="panel result result-panel" id="resultPanel">
 <div class="rank-badge" id="rankBadge">♛</div>
 <div class="score-label">FINAL SCORE</div>
-<div class="score-reveal" id="score">0 / 21</div>
+<div class="score-reveal" id="score">0 / 10</div>
 <div class="rank-title" id="rank"></div>
 <div class="rank-desc" id="message"></div>
 <div class="prize-banner" id="prizeBlock">
   <div class="prize-kicker">WINNER PRIZE · 冠军赞助</div>
-  <div class="prize-title">Winner gets FOC phone rental — vivo X500 Pro Max during BIGBANG concerts!</div>
-  <div class="prize-sub">FOC phone rental · YEW'S SPACE Camera Rental · capture more, carry less</div>
+  <div class="prize-title">The champion can win a FREE vivo X500 Pro Max rental for the concert.</div>
+  <div class="prize-sub">Sponsored rental only. This is not a phone giveaway.</div>
 </div>
 <div class="breakdown">
-  <div class="row-item"><span>Easy MC</span><b id="easyScore">0 / 10</b></div>
-  <div class="row-item"><span>Hell MC</span><b id="hardScore">0 / 5</b></div>
-  <div class="row-item"><span>Guess The Song</span><b id="songScore">0 / 6</b></div>
+  <div class="row-item"><span>Easy MC</span><b id="easyScore">0 / 2</b></div>
+  <div class="row-item"><span>Hard MC</span><b id="hardScore">0 / 3</b></div>
+  <div class="row-item"><span>Guess The Song</span><b id="songScore">0 / 5</b></div>
+</div>
+<p class="note" id="placeLine"></p>
+<div id="voucherBox" class="hidden">
+<p class="share-note">CLAIM YOUR RM20 VOUCHER: share the YEW SPACE Instagram Feed Post to your Story, tag @yewspace_camerarental, then send us a WhatsApp. Sharing your result card is separate and does not claim the voucher by itself.</p>
+<a class="btn" id="voucherBtn" href="#" target="_blank" rel="noopener">CLAIM YOUR RM20 VOUCHER</a>
 </div>
 <div class="share-actions">
-<button class="btn" type="button" onclick="startGame()">PLAY AGAIN / 再玩一次</button>
+<button class="btn" type="button" onclick="location.href='leaderboard.html'">VIP RANKINGS</button>
 <button class="btn secondary" type="button" id="shareBtn">SHARE TO IG STORY / 分享到 IG</button>
 <button class="btn secondary" type="button" id="copyTagBtn">COPY @yewspace_camerarental</button>
 <button class="btn secondary" type="button" onclick="location.reload()">HOME / 回主页</button>
 </div>
 <p class="share-note">分享后请在 Instagram Stories 用 Mention sticker 标记 <a href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">@yewspace_camerarental</a>，让我们看到你的 VIP 成绩！</p>
+<p class="share-note"><b>CHECK OUT YEW SPACE ON INSTAGRAM 📸</b><br>Follow us for more updates, exclusive promotions and upcoming activities! Share our BIGBANG post to your Story and tag @yewspace_camerarental. The lucky draw follows the rules in that post.</p>
+<a class="btn secondary" href="https://www.instagram.com/yewspace_camerarental/" target="_blank" rel="noopener">VISIT OUR INSTAGRAM</a>
 </div>
 </article>
-<div class="foot">THANK YOU, VIP ♛ · YEW SPACE × BIGBANG</div>
+<div class="foot">THANK YOU, VIP ♛ · YEW SPACE × BIGBANG · <a href="leaderboard.html">LEADERBOARD</a></div>
 <div class="share-export" aria-hidden="true"><canvas id="shareCard" width="1080" height="1920"></canvas></div>
 </section>
 <div class="ig-sheet" id="igSheet" aria-hidden="true">
@@ -248,40 +278,69 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 </div>
 </main>
 <script>
-const BANK={"easy":[{"id":"e1","zh":"BIGBANG 是来自哪个国家的组合？","en":"Which country is BIGBANG from?","answerZh":"韩国","answerEn":"South Korea","aliases":["韩国","南韩","south korea","korea"],"options":[{"zh":"韩国","en":"South Korea"},{"zh":"日本","en":"Japan"},{"zh":"中国","en":"China"},{"zh":"泰国","en":"Thailand"}],"correct":0},{"id":"e2","zh":"BIGBANG 的官方粉丝名称是什么？","en":"What is BIGBANG's official fandom name?","answerZh":"VIP","answerEn":"VIP","aliases":["vip"],"options":[{"zh":"VIP","en":"A. VIP"},{"zh":"BLINK","en":"B. BLINK"},{"zh":"ARMY","en":"C. ARMY"},{"zh":"EXO-L","en":"D. EXO-L"}],"correct":0},{"id":"e3","zh":"BIGBANG 通常被称为几人组合？","en":"How many members did BIGBANG originally debut with?","answerZh":"五人","answerEn":"Five","aliases":["五人","5","five"],"options":[{"zh":"3","en":"A. 3"},{"zh":"4","en":"B. 4"},{"zh":"5","en":"C. 5"},{"zh":"6","en":"D. 6"}],"correct":2},{"id":"e4","zh":"以下哪位是 BIGBANG 的队长？","en":"Who is the leader of BIGBANG?","answerZh":"G-Dragon","answerEn":"G-Dragon","aliases":["g-dragon","g dragon","权志龙","kwon jiyong","jiyong"],"options":[{"zh":"G-Dragon","en":"A. G-Dragon"},{"zh":"G-Dragon","en":"B. G-Dragon"},{"zh":"Taeyang","en":"C. Taeyang"},{"zh":"Daesung","en":"D. Daesung"}],"correct":1},{"id":"e5","zh":"哪位成员的本名是东永裴？","en":"Which member's real name is Dong Young-bae?","answerZh":"太阳","answerEn":"Taeyang","aliases":["太阳","taeyang","dong youngbae","dong young-bae"],"options":[{"zh":"G-Dragon","en":"A. G-Dragon"},{"zh":"G-Dragon","en":"B. G-Dragon"},{"zh":"Taeyang","en":"C. Taeyang"},{"zh":"Daesung","en":"D. Daesung"}],"correct":2},{"id":"e7","zh":"BIGBANG 的出道年份是？","en":"In which year did BIGBANG debut?","answerZh":"2006年","answerEn":"2006","aliases":["2006","2006年"],"options":[{"zh":"2005","en":"A. 2005"},{"zh":"2006","en":"B. 2006"},{"zh":"2007","en":"C. 2007"},{"zh":"2008","en":"D. 2008"}],"correct":1},{"id":"e8","zh":"哪首歌有经典歌词标题《Fantastic Baby》？","en":"Which BIGBANG song is titled “Fantastic Baby”?","answerZh":"Fantastic Baby","answerEn":"Fantastic Baby","aliases":["fantastic baby"],"options":[{"zh":"Fantastic Baby","en":"A. Fantastic Baby"},{"zh":"Haru Haru","en":"B. Haru Haru"},{"zh":"Lies","en":"C. Lies"},{"zh":"Blue","en":"D. Blue"}],"correct":0},{"id":"e9","zh":"《Bang Bang Bang》收录于哪张专辑？","en":"“Bang Bang Bang” is included in which release?","answerZh":"A","answerEn":"A","aliases":["a","made"],"options":[{"zh":"A","en":"A. A"},{"zh":"M","en":"B. M"},{"zh":"D","en":"C. D"},{"zh":"E","en":"D. E"}],"correct":0},{"id":"e10","zh":"哪位成员以强劲的舞蹈和 R&B 声线闻名？","en":"Which member is especially known for dancing and R&B vocals?","answerZh":"太阳","answerEn":"Taeyang","aliases":["太阳","taeyang","youngbae"],"options":[{"zh":"Taeyang","en":"A. Taeyang"},{"zh":"G-Dragon","en":"B. G-Dragon"},{"zh":"Daesung","en":"C. Daesung"},{"zh":"G-Dragon","en":"D. G-Dragon"}],"correct":0},{"id":"e11","zh":"BIGBANG 的应援棒通常被称为什么？","en":"What is BIGBANG's lightstick commonly called?","answerZh":"Bang Bong","answerEn":"Bang Bong","aliases":["bang bong","bangbong","皇冠灯","皇冠棒","crown bong","crown lightstick"],"options":[{"zh":"Bang Bong","en":"Bang Bong"},{"zh":"Candy Bong","en":"B. Candy Bong"},{"zh":"Army Bomb","en":"C. Army Bomb"},{"zh":"Nachimbong","en":"D. Nachimbong"}],"correct":0},{"id":"e12","zh":"《Haru Haru》是哪种语言的歌名？","en":"“Haru Haru” is a title in which language?","answerZh":"韩语","answerEn":"Korean","aliases":["韩语","韩国语","korean"],"options":[{"zh":"日语","en":"Japanese"},{"zh":"韩语","en":"Korean"},{"zh":"中文","en":"Chinese"},{"zh":"泰语","en":"Thai"}],"correct":1},{"id":"e13","zh":"哪位成员的艺名是 Daesung？","en":"Which member's stage name is Daesung?","answerZh":"姜大声","answerEn":"Kang Daesung","aliases":["姜大声","大声","kang daesung","daesung"],"options":[{"zh":"姜大声","en":"Daesung"},{"zh":"东永裴","en":"Taeyang"},{"zh":"G-Dragon","en":"G-Dragon"},{"zh":"权志龙","en":"G-Dragon"}],"correct":0},{"id":"e14","zh":"《Blue》是一首 BIGBANG 的什么类型作品？","en":"“Blue” is best known as what kind of BIGBANG release?","answerZh":"歌曲","answerEn":"A song","aliases":["歌曲","歌","song"],"options":[{"zh":"电影","en":"Film"},{"zh":"歌曲","en":"Song"},{"zh":"综艺","en":"Variety show"},{"zh":"游戏","en":"Game"}],"correct":1},{"id":"e15","zh":"BIGBANG 的粉丝通常自称什么？","en":"What do BIGBANG fans call themselves?","answerZh":"VIP","answerEn":"VIP","aliases":["vip","v.i.p"],"options":[{"zh":"VIP","en":"A. VIP"},{"zh":"Once","en":"B. Once"},{"zh":"Reveluv","en":"C. Reveluv"},{"zh":"MOA","en":"D. MOA"}],"correct":0},{"id":"e16","zh":"哪位成员发行过个人歌曲《Ringa Linga》？","en":"Which member released the solo song “Ringa Linga”?","answerZh":"太阳","answerEn":"Taeyang","aliases":["太阳","taeyang"],"options":[{"zh":"G-Dragon","en":"A. G-Dragon"},{"zh":"Taeyang","en":"B. Taeyang"},{"zh":"Daesung","en":"C. Daesung"},{"zh":"G-Dragon","en":"D. G-Dragon"}],"correct":1},{"id":"e17","zh":"《Lies》韩文原名常写作什么？","en":"What is the Korean title of BIGBANG's “Lies”?","answerZh":"거짓말","answerEn":"거짓말","aliases":["거짓말","geojitmal","lie"],"options":[{"zh":"하루하루","en":"A. 하루하루"},{"zh":"거짓말","en":"B. 거짓말"},{"zh":"붉은 노을","en":"C. 붉은 노을"},{"zh":"마지막 인사","en":"D. 마지막 인사"}],"correct":1},{"id":"e18","zh":"BIGBANG 成员 G-Dragon 常用的简称是什么？","en":"What is a common short form of G-Dragon?","answerZh":"GD","answerEn":"GD","aliases":["gd","g.d."],"options":[{"zh":"GD","en":"A. GD"},{"zh":"TY","en":"B. TY"},{"zh":"G-Dragon","en":"C. G-Dragon"},{"zh":"DS","en":"D. DS"}],"correct":0},{"id":"e20","zh":"BIGBANG 的《Loser》MV 属于哪张专辑企划？","en":"The “Loser” MV belongs to which album project?","answerZh":"MADE","answerEn":"MADE","aliases":["made"],"options":[{"zh":"MADE","en":"A. MADE"},{"zh":"Alive","en":"B. Alive"},{"zh":"Remember","en":"C. Remember"},{"zh":"Bigbang Vol.1","en":"D. Bigbang Vol.1"}],"correct":0},{"id":"e22","zh":"BIGBANG 的歌曲《Bad Boy》主要由哪种语言演唱？","en":"Which language is primarily used in BIGBANG's “Bad Boy”?","answerZh":"韩语","answerEn":"Korean","aliases":["韩语","korean"],"options":[{"zh":"英语","en":"English"},{"zh":"韩语","en":"Korean"},{"zh":"日语","en":"Japanese"},{"zh":"中文","en":"Chinese"}],"correct":1},{"id":"e23","zh":"哪位成员的个人专辑包括《Coup d'Etat》？","en":"Which member released the solo album “Coup d'Etat”?","answerZh":"G-Dragon","answerEn":"G-Dragon","aliases":["g-dragon","gd","权志龙","kwon jiyong"],"options":[{"zh":"Taeyang","en":"A. Taeyang"},{"zh":"G-Dragon","en":"B. G-Dragon"},{"zh":"Daesung","en":"C. Daesung"},{"zh":"G-Dragon","en":"D. G-Dragon"}],"correct":1},{"id":"e24","zh":"BIGBANG 的《Tonight》是哪一年发行？","en":"In which year was BIGBANG's “Tonight” released?","answerZh":"2011年","answerEn":"2011","aliases":["2011","2011年"],"options":[{"zh":"2009","en":"A. 2009"},{"zh":"2010","en":"B. 2010"},{"zh":"2011","en":"C. 2011"},{"zh":"2012","en":"D. 2012"}],"correct":2},{"id":"e25","zh":"《声》的韩文艺名 Daesung 对应哪位成员？","en":"Daesung is the stage name of which member?","answerZh":"姜大声","answerEn":"Kang Daesung","aliases":["姜大声","kang daesung","大声","daesung"],"options":[{"zh":"姜大声","en":"Daesung"},{"zh":"权志龙","en":"G-Dragon"},{"zh":"东永裴","en":"Taeyang"},{"zh":"G-Dragon","en":"G-Dragon"}],"correct":0},{"id":"e26","zh":"BIGBANG 的《Still Life》韩文标题是？","en":"What is the Korean title of BIGBANG's “Still Life”?","answerZh":"봄여름가을겨울","answerEn":"봄여름가을겨울","aliases":["봄여름가을겨울","春夏秋冬","still life"],"options":[{"zh":"꽃길","en":"A. 꽃길"},{"zh":"봄여름가을겨울","en":"B. 봄여름가을겨울"},{"zh":"맨정신","en":"C. 맨정신"},{"zh":"에라 모르겠다","en":"D. 에라 모르겠다"}],"correct":1},{"id":"e28","zh":"《Sober》是 BIGBANG 哪个专辑系列的一部分？","en":"“Sober” is part of which BIGBANG album series?","answerZh":"MADE","answerEn":"MADE","aliases":["made"],"options":[{"zh":"MADE","en":"A. MADE"},{"zh":"Alive","en":"B. Alive"},{"zh":"Remember","en":"C. Remember"},{"zh":"Number 1","en":"D. Number 1"}],"correct":0},{"id":"e29","zh":"BIGBANG 的《Fxxk It》韩文歌名是什么？","en":"What is the Korean title of BIGBANG's “Fxxk It”?","answerZh":"에라 모르겠다","answerEn":"에라 모르겠다","aliases":["에라 모르겠다","era moreugesseo"],"options":[{"zh":"뱅뱅뱅","en":"A. 뱅뱅뱅"},{"zh":"에라 모르겠다","en":"B. 에라 모르겠다"},{"zh":"맨정신","en":"C. 맨정신"},{"zh":"루저","en":"D. 루저"}],"correct":1},{"id":"e30","zh":"哪位成员发行了个人专辑《Rise》？","en":"Which member released the solo album “Rise”?","answerZh":"太阳","answerEn":"Taeyang","aliases":["太阳","taeyang"],"options":[{"zh":"G-Dragon","en":"A. G-Dragon"},{"zh":"Taeyang","en":"B. Taeyang"},{"zh":"Daesung","en":"C. Daesung"},{"zh":"G-Dragon","en":"D. G-Dragon"}],"correct":1}],"hard":[{"id":"h1","zh":"BIGBANG 首张正规录音室专辑《Bigbang Vol.1》发行于哪一年？","en":"In which year was BIGBANG's first full-length studio album “Bigbang Vol.1” released?","answerZh":"2006年","answerEn":"2006","aliases":["2006","2006年"],"options":[{"zh":"2006","en":"A. 2006"},{"zh":"2007","en":"B. 2007"},{"zh":"2008","en":"C. 2008"},{"zh":"2009","en":"D. 2009"}],"correct":0},{"id":"h2","zh":"《Alive》专辑发行年份是？","en":"What year was the album “Alive” released?","answerZh":"2012年","answerEn":"2012","aliases":["2012","2012年"],"options":[{"zh":"2010","en":"A. 2010"},{"zh":"2011","en":"B. 2011"},{"zh":"2012","en":"C. 2012"},{"zh":"2013","en":"D. 2013"}],"correct":2},{"id":"h3","zh":"BIGBANG 在 2011 年发行的迷你专辑叫什么？","en":"What is the title of BIGBANG's 2011 mini album?","answerZh":"Tonight","answerEn":"Tonight","aliases":["tonight"],"options":[{"zh":"Tonight","en":"A. Tonight"},{"zh":"Alive","en":"B. Alive"},{"zh":"Still Alive","en":"C. Still Alive"},{"zh":"Remember","en":"D. Remember"}],"correct":0},{"id":"h4","zh":"《MADE》系列中，首个单曲专辑的字母标题是什么？","en":"What was the first lettered single album in the “MADE” series?","answerZh":"M","answerEn":"M","aliases":["m"],"options":[{"zh":"A","en":"A. A"},{"zh":"D","en":"B. D"},{"zh":"M","en":"C. M"},{"zh":"E","en":"D. E"}],"correct":2},{"id":"h5","zh":"《MADE》系列第二张单曲专辑的标题是什么？","en":"What was the second single album in the “MADE” series?","answerZh":"A","answerEn":"A","aliases":["a"],"options":[{"zh":"M","en":"A. M"},{"zh":"A","en":"B. A"},{"zh":"D","en":"C. D"},{"zh":"E","en":"D. E"}],"correct":1},{"id":"h6","zh":"《MADE》系列第三张单曲专辑的标题是什么？","en":"What was the third single album in the “MADE” series?","answerZh":"D","answerEn":"D","aliases":["d"],"options":[{"zh":"A","en":"A. A"},{"zh":"E","en":"B. E"},{"zh":"D","en":"C. D"},{"zh":"M","en":"D. M"}],"correct":2},{"id":"h7","zh":"《MADE》系列最后一张字母单曲专辑的标题是什么？","en":"What was the final lettered single album in the “MADE” series?","answerZh":"E","answerEn":"E","aliases":["e"],"options":[{"zh":"E","en":"A. E"},{"zh":"D","en":"B. D"},{"zh":"A","en":"C. A"},{"zh":"M","en":"D. M"}],"correct":0},{"id":"h8","zh":"BIGBANG 正规专辑《Remember》发行于哪一年？","en":"In which year was BIGBANG's album “Remember” released?","answerZh":"2008年","answerEn":"2008","aliases":["2008","2008年"],"options":[{"zh":"2007","en":"A. 2007"},{"zh":"2008","en":"B. 2008"},{"zh":"2009","en":"C. 2009"},{"zh":"2010","en":"D. 2010"}],"correct":1},{"id":"h9","zh":"《Haru Haru》收录于哪张 BIGBANG 专辑？","en":"“Haru Haru” appears on which BIGBANG album?","answerZh":"Stand Up","answerEn":"Stand Up","aliases":["stand up"],"options":[{"zh":"Stand Up","en":"A. Stand Up"},{"zh":"Alive","en":"B. Alive"},{"zh":"Remember","en":"C. Remember"},{"zh":"Number 1","en":"D. Number 1"}],"correct":0},{"id":"h10","zh":"《Last Farewell》韩文标题是什么？","en":"What is the Korean title of “Last Farewell”?","answerZh":"마지막 인사","answerEn":"마지막 인사","aliases":["마지막 인사","majimak insa"],"options":[{"zh":"거짓말","en":"A. 거짓말"},{"zh":"마지막 인사","en":"B. 마지막 인사"},{"zh":"하루하루","en":"C. 하루하루"},{"zh":"붉은 노을","en":"D. 붉은 노을"}],"correct":1},{"id":"h11","zh":"BIGBANG 的日本正规专辑《Number 1》发行于哪一年？","en":"In which year was BIGBANG's Japanese album “Number 1” released?","answerZh":"2008年","answerEn":"2008","aliases":["2008","2008年"],"options":[{"zh":"2007","en":"A. 2007"},{"zh":"2008","en":"B. 2008"},{"zh":"2009","en":"C. 2009"},{"zh":"2010","en":"D. 2010"}],"correct":1},{"id":"h12","zh":"《Still Alive》是《Alive》的什么版本/后续发行？","en":"“Still Alive” is what in relation to “Alive”?","answerZh":"重新包装专辑","answerEn":"Repackage album","aliases":["重新包装专辑","repackage","repackaged album","repackage album"],"options":[{"zh":"日本精选辑","en":"Japanese best-of"},{"zh":"重新包装专辑","en":"Repackage album"},{"zh":"演唱会 DVD","en":"Concert DVD"},{"zh":"首张录音室专辑","en":"Debut studio album"}],"correct":1},{"id":"h13","zh":"BIGBANG 的《Blue》MV 主要呈现哪种季节氛围？","en":"Which seasonal atmosphere is strongly associated with the “Blue” music video?","answerZh":"冬季","answerEn":"Winter","aliases":["冬季","冬天","winter"],"options":[{"zh":"春季","en":"Spring"},{"zh":"夏季","en":"Summer"},{"zh":"秋季","en":"Autumn"},{"zh":"冬季","en":"Winter"}],"correct":3},{"id":"h14","zh":"《Fantastic Baby》收录于哪张专辑？","en":"“Fantastic Baby” is included on which album?","answerZh":"Alive","answerEn":"Alive","aliases":["alive"],"options":[{"zh":"Alive","en":"A. Alive"},{"zh":"Remember","en":"B. Remember"},{"zh":"Stand Up","en":"C. Stand Up"},{"zh":"MADE","en":"D. MADE"}],"correct":0},{"id":"h15","zh":"《Bang Bang Bang》最初属于《MADE》系列哪张单曲专辑？","en":"Which “MADE” single album first included “Bang Bang Bang”?","answerZh":"A","answerEn":"A","aliases":["a"],"options":[{"zh":"M","en":"A. M"},{"zh":"A","en":"B. A"},{"zh":"D","en":"C. D"},{"zh":"E","en":"D. E"}],"correct":1},{"id":"h16","zh":"G-Dragon 的本名是？","en":"What is G-Dragon's birth name?","answerZh":"权志龙","answerEn":"Kwon Ji-yong","aliases":["权志龙","kwon jiyong","kwon ji-yong","jiyong"],"options":[{"zh":"东永裴","en":"Dong Young-bae"},{"zh":"权志龙","en":"Kwon Ji-yong"},{"zh":"G-Dragon","en":"G-Dragon"},{"zh":"姜大声","en":"Kang Daesung"}],"correct":1},{"id":"h17","zh":"Taeyang 的个人专辑《Solar》发行于哪一年？","en":"In which year was Taeyang's solo album “Solar” released?","answerZh":"2010年","answerEn":"2010","aliases":["2010","2010年"],"options":[{"zh":"2008","en":"A. 2008"},{"zh":"2009","en":"B. 2009"},{"zh":"2010","en":"C. 2010"},{"zh":"2011","en":"D. 2011"}],"correct":2},{"id":"h18","zh":"G-Dragon 的首张个人正规专辑《Heartbreaker》发行于哪一年？","en":"In which year was G-Dragon's first solo studio album “Heartbreaker” released?","answerZh":"2009年","answerEn":"2009","aliases":["2009","2009年"],"options":[{"zh":"2008","en":"A. 2008"},{"zh":"2009","en":"B. 2009"},{"zh":"2010","en":"C. 2010"},{"zh":"2011","en":"D. 2011"}],"correct":1},{"id":"h19","zh":"BIGBANG 的歌曲《Love Song》发行于哪一年？","en":"In which year was BIGBANG's “Love Song” released?","answerZh":"2011年","answerEn":"2011","aliases":["2011","2011年"],"options":[{"zh":"2009","en":"A. 2009"},{"zh":"2010","en":"B. 2010"},{"zh":"2011","en":"C. 2011"},{"zh":"2012","en":"D. 2012"}],"correct":2},{"id":"h20","zh":"《Monster》属于 BIGBANG 哪张专辑？","en":"“Monster” belongs to which BIGBANG release?","answerZh":"Still Alive","answerEn":"Still Alive","aliases":["still alive"],"options":[{"zh":"Alive","en":"A. Alive"},{"zh":"Still Alive","en":"B. Still Alive"},{"zh":"MADE","en":"C. MADE"},{"zh":"Remember","en":"D. Remember"}],"correct":1},{"id":"h21","zh":"《Let’s Not Fall in Love》属于《MADE》系列哪张专辑？","en":"Which “MADE” single album includes “Let's Not Fall in Love”?","answerZh":"E","answerEn":"E","aliases":["e"],"options":[{"zh":"M","en":"A. M"},{"zh":"A","en":"B. A"},{"zh":"D","en":"C. D"},{"zh":"E","en":"D. E"}],"correct":3},{"id":"h22","zh":"《Loser》与《Bae Bae》作为双主打最初出自哪张《MADE》单曲专辑？","en":"“Loser” and “Bae Bae” were initially released together on which “MADE” single album?","answerZh":"M","answerEn":"M","aliases":["m"],"options":[{"zh":"M","en":"A. M"},{"zh":"A","en":"B. A"},{"zh":"D","en":"C. D"},{"zh":"E","en":"D. E"}],"correct":0},{"id":"h23","zh":"《If You》最初收录于《MADE》系列哪张单曲专辑？","en":"“If You” was first included in which “MADE” single album?","answerZh":"D","answerEn":"D","aliases":["d"],"options":[{"zh":"M","en":"A. M"},{"zh":"A","en":"B. A"},{"zh":"D","en":"C. D"},{"zh":"E","en":"D. E"}],"correct":2},{"id":"h26","zh":"Taeyang 的《Eyes, Nose, Lips》属于哪张个人专辑？","en":"“Eyes, Nose, Lips” is from which Taeyang solo album?","answerZh":"Rise","answerEn":"Rise","aliases":["rise"],"options":[{"zh":"Solar","en":"A. Solar"},{"zh":"Rise","en":"B. Rise"},{"zh":"White Night","en":"C. White Night"},{"zh":"Down to Earth","en":"D. Down to Earth"}],"correct":1},{"id":"h27","zh":"G-Dragon 的《One of a Kind》是他的哪一年个人发行？","en":"In which year did G-Dragon release “One of a Kind”?","answerZh":"2012年","answerEn":"2012","aliases":["2012","2012年"],"options":[{"zh":"2010","en":"A. 2010"},{"zh":"2011","en":"B. 2011"},{"zh":"2012","en":"C. 2012"},{"zh":"2013","en":"D. 2013"}],"correct":2},{"id":"h28","zh":"BIGBANG 的《Flower Road》发行于哪一年？","en":"In which year was BIGBANG's “Flower Road” released?","answerZh":"2018年","answerEn":"2018","aliases":["2018","2018年"],"options":[{"zh":"2016","en":"A. 2016"},{"zh":"2017","en":"B. 2017"},{"zh":"2018","en":"C. 2018"},{"zh":"2019","en":"D. 2019"}],"correct":2},{"id":"h29","zh":"BIGBANG 以《Still Life》回归发行于哪一年？","en":"In which year did BIGBANG return with “Still Life”?","answerZh":"2022年","answerEn":"2022","aliases":["2022","2022年"],"options":[{"zh":"2020","en":"A. 2020"},{"zh":"2021","en":"B. 2021"},{"zh":"2022","en":"C. 2022"},{"zh":"2023","en":"D. 2023"}],"correct":2},{"id":"h30","zh":"BIGBANG 的《We Like 2 Party》属于《MADE》系列哪张单曲专辑？","en":"Which “MADE” single album includes “We Like 2 Party”?","answerZh":"A","answerEn":"A","aliases":["a"],"options":[{"zh":"M","en":"A. M"},{"zh":"A","en":"B. A"},{"zh":"D","en":"C. D"},{"zh":"E","en":"D. E"}],"correct":1}]};
 const $=id=>document.getElementById(id);
-let rounds=[],idx=0,score=0,breakdown={easy:0,hell:0,song:0},current=null,answered=false,selected=null,timerId=null,timeLeft=0,audioTimer=null,scoreAnimToken=0;
-const SONG_BANK=[{"songId":"bang_bang_bang","title":"Bang Bang Bang","aliases":["bang bang bang","bangbangbang","뱅뱅뱅"],"difficulty":"EASY","sections":{"C1":{"file5":"audio/5s/easy_bang_bang_bang_c1.mp3","file3":"audio/3s/easy_bang_bang_bang_c1.mp3","file2":"audio/2s/easy_bang_bang_bang_c1.mp3"},"C2":{"file5":"audio/5s/easy_bang_bang_bang_c2.mp3","file3":"audio/3s/easy_bang_bang_bang_c2.mp3","file2":"audio/2s/easy_bang_bang_bang_c2.mp3"}}},{"songId":"fantastic_baby","title":"Fantastic Baby","aliases":["fantastic baby","fantasticbaby"],"difficulty":"EASY","sections":{"C1":{"file5":"audio/5s/easy_fantastic_baby_c1.mp3","file3":"audio/3s/easy_fantastic_baby_c1.mp3","file2":"audio/2s/easy_fantastic_baby_c1.mp3"},"C2":{"file5":"audio/5s/easy_fantastic_baby_c2.mp3","file3":"audio/3s/easy_fantastic_baby_c2.mp3","file2":"audio/2s/easy_fantastic_baby_c2.mp3"}}},{"songId":"lets_not_fall_in_love","title":"Let's Not Fall in Love","aliases":["lets not fall in love","let's not fall in love","우리 사랑하지 말아요"],"difficulty":"EASY","sections":{"C1":{"file5":"audio/5s/easy_lets_not_fall_in_love_c1.mp3","file3":"audio/3s/easy_lets_not_fall_in_love_c1.mp3","file2":"audio/2s/easy_lets_not_fall_in_love_c1.mp3"},"C2":{"file5":"audio/5s/easy_lets_not_fall_in_love_c2.mp3","file3":"audio/3s/easy_lets_not_fall_in_love_c2.mp3","file2":"audio/2s/easy_lets_not_fall_in_love_c2.mp3"}}},{"songId":"lies","title":"Lies","aliases":["lies","거짓말","geojitmal"],"difficulty":"EASY","sections":{"C1":{"file5":"audio/5s/easy_lies_c1.mp3","file3":"audio/3s/easy_lies_c1.mp3","file2":"audio/2s/easy_lies_c1.mp3"},"C2":{"file5":"audio/5s/easy_lies_c2.mp3","file3":"audio/3s/easy_lies_c2.mp3","file2":"audio/2s/easy_lies_c2.mp3"}}},{"songId":"loser_japanese","title":"Loser (Japanese Ver.)","aliases":["loser","loser japanese","루저"],"difficulty":"EASY","sections":{"C1":{"file5":"audio/5s/easy_loser_japanese_c1.mp3","file3":"audio/3s/easy_loser_japanese_c1.mp3","file2":"audio/2s/easy_loser_japanese_c1.mp3"},"C2":{"file5":"audio/5s/easy_loser_japanese_c2.mp3","file3":"audio/3s/easy_loser_japanese_c2.mp3","file2":"audio/2s/easy_loser_japanese_c2.mp3"}}},{"songId":"blue_acapella","title":"Blue (Acapella)","aliases":["blue","blue acapella","blue acappella","블루"],"difficulty":"MEDIUM","sections":{"C1":{"file5":"audio/5s/medium_blue_acapella_c1.mp3","file3":"audio/3s/medium_blue_acapella_c1.mp3","file2":"audio/2s/medium_blue_acapella_c1.mp3"},"C2":{"file5":"audio/5s/medium_blue_acapella_c2.mp3","file3":"audio/3s/medium_blue_acapella_c2.mp3","file2":"audio/2s/medium_blue_acapella_c2.mp3"}}},{"songId":"dirty_cash","title":"Dirty Cash","aliases":["dirty cash"],"difficulty":"MEDIUM","sections":{"C1":{"file5":"audio/5s/medium_dirty_cash_c1.mp3","file3":"audio/3s/medium_dirty_cash_c1.mp3","file2":"audio/2s/medium_dirty_cash_c1.mp3"},"C2":{"file5":"audio/5s/medium_dirty_cash_c2.mp3","file3":"audio/3s/medium_dirty_cash_c2.mp3","file2":"audio/2s/medium_dirty_cash_c2.mp3"}}},{"songId":"haru_haru_acoustic","title":"Haru Haru (Acoustic)","aliases":["haru haru","haruharu","하루하루","haru haru acoustic"],"difficulty":"MEDIUM","sections":{"C1":{"file5":"audio/5s/medium_haru_haru_acoustic_c1.mp3","file3":"audio/3s/medium_haru_haru_acoustic_c1.mp3","file2":"audio/2s/medium_haru_haru_acoustic_c1.mp3"},"C2":{"file5":"audio/5s/medium_haru_haru_acoustic_c2.mp3","file3":"audio/3s/medium_haru_haru_acoustic_c2.mp3","file2":"audio/2s/medium_haru_haru_acoustic_c2.mp3"}}},{"songId":"lalala","title":"La-La-La","aliases":["la la la","lalala","라라라","la-la-la"],"difficulty":"MEDIUM","sections":{"C1":{"file5":"audio/5s/medium_lalala_c1.mp3","file3":"audio/3s/medium_lalala_c1.mp3","file2":"audio/2s/medium_lalala_c1.mp3"},"C2":{"file5":"audio/5s/medium_lalala_c2.mp3","file3":"audio/3s/medium_lalala_c2.mp3","file2":"audio/2s/medium_lalala_c2.mp3"}}},{"songId":"oh_my_friend","title":"Oh My Friend","aliases":["oh my friend"],"difficulty":"MEDIUM","sections":{"C1":{"file5":"audio/5s/medium_oh_my_friend_c1.mp3","file3":"audio/3s/medium_oh_my_friend_c1.mp3","file2":"audio/2s/medium_oh_my_friend_c1.mp3"},"C2":{"file5":"audio/5s/medium_oh_my_friend_c2.mp3","file3":"audio/3s/medium_oh_my_friend_c2.mp3","file2":"audio/2s/medium_oh_my_friend_c2.mp3"}}},{"songId":"tell_me_goodbye","title":"Tell Me Goodbye","aliases":["tell me goodbye","tell me goobye"],"difficulty":"MEDIUM","sections":{"C1":{"file5":"audio/5s/medium_tell_me_goodbye_c1.mp3","file3":"audio/3s/medium_tell_me_goodbye_c1.mp3","file2":"audio/2s/medium_tell_me_goodbye_c1.mp3"},"C2":{"file5":"audio/5s/medium_tell_me_goodbye_c2.mp3","file3":"audio/3s/medium_tell_me_goodbye_c2.mp3","file2":"audio/2s/medium_tell_me_goodbye_c2.mp3"}}},{"songId":"fool_of_tears","title":"A Fool of Tears","aliases":["a fool of tears","fool of tears","눈물뿐인 바보","nunmulppunin babo"],"difficulty":"HARD","sections":{"C1":{"file5":"audio/5s/hard_fool_of_tears_c1.mp3","file3":"audio/3s/hard_fool_of_tears_c1.mp3","file2":"audio/2s/hard_fool_of_tears_c1.mp3"},"C2":{"file5":"audio/5s/hard_fool_of_tears_c2.mp3","file3":"audio/3s/hard_fool_of_tears_c2.mp3","file2":"audio/2s/hard_fool_of_tears_c2.mp3"}}},{"songId":"crazy_dog","title":"Crazy Dog","aliases":["crazy dog"],"difficulty":"HARD","sections":{"C1":{"file5":"audio/5s/hard_crazy_dog_c1.mp3","file3":"audio/3s/hard_crazy_dog_c1.mp3","file2":"audio/2s/hard_crazy_dog_c1.mp3"},"C2":{"file5":"audio/5s/hard_crazy_dog_c2.mp3","file3":"audio/3s/hard_crazy_dog_c2.mp3","file2":"audio/2s/hard_crazy_dog_c2.mp3"}}},{"songId":"monster_acapella","title":"Monster (Acapella)","aliases":["monster","monster acapella","monster acappella"],"difficulty":"HARD","sections":{"C1":{"file5":"audio/5s/hard_monster_acapella_c1.mp3","file3":"audio/3s/hard_monster_acapella_c1.mp3","file2":"audio/2s/hard_monster_acapella_c1.mp3"},"C2":{"file5":"audio/5s/hard_monster_acapella_c2.mp3","file3":"audio/3s/hard_monster_acapella_c2.mp3","file2":"audio/2s/hard_monster_acapella_c2.mp3"}}},{"songId":"stupid_liar_acapella","title":"Stupid Liar (Acapella)","aliases":["stupid liar","stupid liar acapella"],"difficulty":"HARD","sections":{"C1":{"file5":"audio/5s/hard_stupid_liar_acapella_c1.mp3","file3":"audio/3s/hard_stupid_liar_acapella_c1.mp3","file2":"audio/2s/hard_stupid_liar_acapella_c1.mp3"},"C2":{"file5":"audio/5s/hard_stupid_liar_acapella_c2.mp3","file3":"audio/3s/hard_stupid_liar_acapella_c2.mp3","file2":"audio/2s/hard_stupid_liar_acapella_c2.mp3"}}},{"songId":"we_belong_together_acapella","title":"We Belong Together (Acapella)","aliases":["we belong together","we belong together acapella"],"difficulty":"HARD","sections":{"C1":{"file5":"audio/5s/hard_we_belong_together_acapella_c1.mp3","file3":"audio/3s/hard_we_belong_together_acapella_c1.mp3","file2":"audio/2s/hard_we_belong_together_acapella_c1.mp3"},"C2":{"file5":"audio/5s/hard_we_belong_together_acapella_c2.mp3","file3":"audio/3s/hard_we_belong_together_acapella_c2.mp3","file2":"audio/2s/hard_we_belong_together_acapella_c2.mp3"}}}];
-const TOTAL_Q=21;
-const RANK_TIERS=[
-  {id:"true",min:20,max:21,title:"TRUE VIP",css:"rank-true",badge:"♛",zh:"你是行走的 BIGBANG 百科！皇冠灯为你闪到爆。",en:"Walking BIGBANG encyclopedia. Crown lights up for you."},
-  {id:"senior",min:14,max:19,title:"SENIOR VIP",css:"rank-senior",badge:"★",zh:"资深 VIP 本色！歌单和冷知识都在线。",en:"Senior VIP energy — deep cuts and deep knowledge."},
-  {id:"real",min:7,max:13,title:"REAL FAN",css:"rank-real",badge:"♫",zh:"真正的粉丝入门完成！再刷一轮更强。",en:"You're a Real Fan — one more round and you'll climb."},
-  {id:"new",min:0,max:6,title:"NEW FAN",css:"rank-new",badge:"✦",zh:"新粉报到！听多几首，下次冲更高排名。",en:"New Fan unlocked — keep listening and come back stronger."}
-];
-function getRankInfo(s){
-  const n=Math.max(0,Math.min(TOTAL_Q,Number(s)||0));
-  for(const t of RANK_TIERS){if(n>=t.min&&n<=t.max)return t}
-  return RANK_TIERS[RANK_TIERS.length-1];
+let rounds=[],idx=0,score=0,breakdown={easy:0,hard:0,song:0},current=null,answered=false,selected=null,audioTimer=null,scoreAnimToken=0,answerPending=false,pendingResult=null,elapsedTimer=null,clockStartMs=0,clockOffsetMs=0,activeStage="main",quizTotal=10,savedSession=null;
+const TOTAL_Q=10;
+function getRankInfo(score){
+  const n=Math.max(0,Math.min(10,Number(score)||0));
+  if(n>=9) return {id:"true",title:"TRUE VIP",css:"rank-true",badge:"♛",zh:"你是真正的 VIP。",en:"You are a TRUE VIP."};
+  if(n>=7) return {id:"senior",title:"SENIOR VIP",css:"rank-senior",badge:"♛",zh:"资深 VIP。",en:"SENIOR VIP."};
+  if(n>=4) return {id:"real",title:"REAL FAN",css:"rank-real",badge:"♛",zh:"真粉丝。",en:"REAL FAN."};
+  return {id:"new",title:"NEW FAN",css:"rank-new",badge:"♛",zh:"新粉丝，欢迎加入。",en:"NEW FAN. Welcome in."};
 }
-function pickSongRound(){
-  const chosen=shuffle(SONG_BANK).slice(0,6);
-  const ids=new Set();
-  return chosen.map((s,i)=>{
-    if(ids.has(s.songId)) throw new Error("Duplicate song");
-    ids.add(s.songId);
-    const section=Math.random()<0.5?"C1":"C2";
-    const files=s.sections[section];
-    let playSeconds,file,maxPlays;
-    if(i<=2){playSeconds=5;file=files.file5;maxPlays=3}
-    else if(i<=4){playSeconds=3;file=files.file3;maxPlays=2}
-    else{playSeconds=2;file=files.file2;maxPlays=2}
-    return {songId:s.songId,title:s.title,aliases:s.aliases,section,playSeconds,file,maxPlays,songSlot:i+1,phase:"song",type:"song"};
+function stopAudio(){
+  if(audioTimer){clearTimeout(audioTimer);audioTimer=null}
+  const audio=$("songAudio");
+  if(audio){audio.pause();try{audio.currentTime=0}catch(e){}}
+  const disc=document.querySelector(".songdisc");
+  if(disc) disc.classList.remove("playing");
+}
+function stopTimer(){stopAudio()}
+function formatElapsed(total){
+  total=Math.max(0,total|0);
+  return String(Math.floor(total/60)).padStart(2,"0")+":"+String(total%60).padStart(2,"0");
+}
+function startElapsedClock(startedAt, serverNow){
+  clockStartMs=Date.parse(startedAt);
+  clockOffsetMs=Date.parse(serverNow)-Date.now();
+  if(elapsedTimer) clearInterval(elapsedTimer);
+  const tick=()=>{
+    const sec=Math.floor((Date.now()+clockOffsetMs-clockStartMs)/1000);
+    if($("timer")) $("timer").textContent=formatElapsed(sec);
+  };
+  tick();
+  elapsedTimer=setInterval(tick,250);
+}
+function stopElapsedClock(){if(elapsedTimer){clearInterval(elapsedTimer);elapsedTimer=null}}
+async function api(path, opts){
+  const res=await fetch(path,{
+    method:(opts&&opts.method)||"GET",
+    headers:{"Content-Type":"application/json"},
+    credentials:"same-origin",
+    body:opts&&opts.body?JSON.stringify(opts.body):undefined
   });
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok){
+    const err=new Error(data.message||"Request failed");
+    err.status=res.status;
+    err.data=data;
+    throw err;
+  }
+  return data;
 }
-function shuffle(a){let x=[...a];for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
-function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}if(audioTimer){clearTimeout(audioTimer);audioTimer=null}}
-function startTimer(seconds){stopTimer();timeLeft=seconds; $("timer").textContent=timeLeft;timerId=setInterval(()=>{timeLeft--; $("timer").textContent=timeLeft;if(timeLeft<=0){stopTimer();if(!answered){submit(true)}}},1000)}
+function showRegError(message){
+  const el=$("regError");
+  el.classList.remove("hidden");
+  el.textContent=message;
+}
+function openRegister(){
+  $("registerBox").classList.remove("hidden");
+  $("showRegisterBtn").classList.add("hidden");
+  const box=$("registerBox");
+  if(box&&box.scrollIntoView) box.scrollIntoView({block:"center"});
+  const name=$("regNick");
+  if(name) name.focus();
+}
 function updatePlayButton(){
   if(!current||current.type!=="song")return;
   const left=current.maxPlays-current.playsUsed;
@@ -289,18 +348,103 @@ function updatePlayButton(){
   $("playSong").disabled=false;
   $("playSong").textContent=current.maxPlays>1?("PLAY · "+left+" LEFT"):"PLAY CLIP";
 }
-function startGame(){
- const easy=shuffle(BANK.easy).slice(0,10).map(q=>({...q,phase:"easy",type:"mc"}));
- const hell=shuffle(BANK.hard).slice(0,5).map(q=>({...q,phase:"hell",type:"mc"}));
- const songs=pickSongRound();
- rounds=[...easy,...hell,...songs];idx=0;score=0;breakdown={easy:0,hell:0,song:0};
- $("home").classList.add("hidden");$("result").classList.add("hidden");$("game").classList.remove("hidden");render();
+function applyServerResult(result){
+  score=result.score;
+  activeStage=result.stage||activeStage;
+  quizTotal=activeStage==="warmup"?6:10;
+  breakdown=result.breakdown||{easy:result.easyScore||0,hard:result.hardScore||0,song:result.songScore||0};
+  stopElapsedClock();
+  if($("timer")) $("timer").textContent=result.elapsedDisplay||formatElapsed(result.elapsedSeconds||0);
+  showResult(result);
+}
+function beginQuiz(session){
+  rounds=session.questions;
+  idx=session.index||0;
+  activeStage=session.stage||activeStage;
+  quizTotal=session.total||rounds.length||10;
+  pendingResult=null;
+  $("home").classList.add("hidden");
+  $("result").classList.add("hidden");
+  $("game").classList.remove("hidden");
+  $("timerLine").classList.toggle("hidden", activeStage==="warmup");
+  if(activeStage!=="warmup") startElapsedClock(session.startedAt, session.serverNow||new Date().toISOString());
+  render();
+}
+async function startStage(stage, button){
+  if(button) button.disabled=true;
+  activeStage=stage;
+  try{
+    const session=await api("/api/attempt/start",{method:"POST",body:{stage}});
+    if(session.status==="completed"&&session.result){applyServerResult(session.result);return}
+    beginQuiz(session);
+  }catch(err){
+    if(err.data&&err.data.result){applyServerResult(err.data.result);return}
+    alert(err.message||"Unable to start");
+  }finally{if(button) button.disabled=false}
+}
+function stageLabel(name, open, status){
+  if(status==="completed") return name+" · COMPLETED";
+  if(status==="in_progress") return name+" · LIVE";
+  return name+" · "+(open?"LIVE":"COMING SOON");
+}
+function paintStages(session){
+  const warm=(session&&session.warmup)||{status:"ready"};
+  const main=(session&&session.main)||{status:"ready"};
+  const warmupOpen=!!(session&&session.warmupOpen);
+  const mainOpen=!!(session&&session.mainOpen);
+  $("startWarmupBtn").classList.remove("hidden");
+  $("startMainBtn").classList.remove("hidden");
+  $("startWarmupBtn").disabled=!warmupOpen && warm.status!=="completed" && warm.status!=="in_progress";
+  $("startMainBtn").disabled=!mainOpen && main.status!=="completed" && main.status!=="in_progress";
+  $("startWarmupBtn").textContent=stageLabel("VIP WARM-UP", warmupOpen, warm.status);
+  $("startMainBtn").textContent=stageLabel("THE MAIN CHALLENGE", mainOpen, main.status);
+  $("warmupLock").textContent=warm.status==="completed"?"":(warmupOpen?"LIVE":"COMING SOON / LOCKED");
+  $("mainLock").textContent=main.status==="completed"?"":(mainOpen?"LIVE":"COMING SOON / LOCKED");
+}
+function showHub(session){
+  savedSession=session;
+  $("showRegisterBtn").classList.add("hidden");
+  $("registerBox").classList.add("hidden");
+  $("stageHub").classList.remove("hidden");
+  $("helloNick").textContent=session.nickname?("Welcome, "+session.nickname):"";
+  paintStages(session);
+  const warm=session.warmup||{status:"ready"};
+  const main=session.main||{status:"ready"};
+  if(warm.status==="in_progress") beginQuiz(warm);
+  else if(main.status==="in_progress") beginQuiz(main);
+}
+async function submitRegistration(){
+  showRegError("");
+  $("regError").classList.add("hidden");
+  const btn=$("regBtn");
+  btn.disabled=true;
+  try{
+    await api("/api/register",{method:"POST",body:{
+      nickname:$("regNick").value,
+      phone:$("regPhone").value
+    }});
+    await loadSession();
+  }catch(err){
+    showRegError(err.message||"Registration failed");
+  }finally{btn.disabled=false}
+}
+async function loadSession(){
+  try{
+    const session=await api("/api/session");
+    savedSession=session;
+    paintStages(session);
+    if(!session.registered){
+      if(window.__boothEntry) openRegister();
+      return;
+    }
+    showHub(session);
+  }catch(e){}
 }
 function render(){
- stopTimer();current=rounds[idx];answered=false;selected=null;
- $("phase").textContent=current.phase==="easy"?"EASY ROUND · 简单":current.phase==="hell"?"HELL MODE · 地狱难度":"GUESS THE SONG · 猜歌";
- $("counter").textContent=String(idx+1).padStart(2,"0")+" / "+TOTAL_Q;
- $("bar").style.width=(idx/TOTAL_Q*100)+"%";
+ stopAudio();current=rounds[idx];answered=false;selected=null;answerPending=false;
+ $("phase").textContent=current.phase==="easy"?"EASY MC · 简单选择":current.phase==="hard"?"HARD MC · 困难选择":"GUESS THE SONG · 猜歌";
+ $("counter").textContent=String(idx+1).padStart(2,"0")+" / "+quizTotal;
+ $("bar").style.width=(idx/quizTotal*100)+"%";
  if(current.type==="song"){
   $("qzh").textContent="听片段，猜出歌曲名称！";
   $("qen").textContent="Listen to the clip and guess the song title.";
@@ -311,27 +455,28 @@ function render(){
  $("choices").innerHTML="";$("typed").classList.toggle("hidden",current.type!=="typed");$("songArea").classList.toggle("hidden",current.type!=="song");
  if(current.type==="mc"){
   current.options.forEach((o,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML='<span class="letter">'+String.fromCharCode(65+i)+'</span>'+o.zh+' <span style="color:#aaa">/ '+o.en+'</span>';b.onclick=()=>choose(i,b);$("choices").appendChild(b)});
-  startTimer(current.phase==="easy"?10:15);
- }else if(current.type==="typed"){
-  $("answerInput").value="";$("answerInput").oninput=()=>{$("next").disabled=!$("answerInput").value.trim()};$("answerInput").onkeydown=e=>{if(e.key==="Enter"&&!$("next").disabled)$("next").click()};startTimer(15);
  }else{
-  current.playsUsed=0;
+  current.playsUsed=current.playsUsed||0;
   $("songInput").value="";$("songInput").oninput=()=>{$("next").disabled=!$("songInput").value.trim()};
   const audio=$("songAudio");audio.pause();audio.removeAttribute("src");audio.src=current.file;audio.load();audio.currentTime=0;
   $("songHint").textContent="听清楚了吗？猜出歌名！";
-  $("songNote").textContent=current.maxPlays>1?("本题最多可播放 "+current.maxPlays+" 次，限时 30 秒。"):"本题片段较短，限时 30 秒。";
+  $("songNote").textContent=current.maxPlays>1?("本题最多可播放 "+current.maxPlays+" 次。片段会自动停止。"):"本题片段较短，播放后会自动停止。";
   updatePlayButton();
   $("playSong").onclick=()=>playSongClip();
   $("songInput").onkeydown=e=>{if(e.key==="Enter"&&!$("next").disabled)$("next").click()};
-  startTimer(30);
  }
 }
-function playSongClip(){
+async function playSongClip(){
  if(!current||current.type!=="song"||answered)return;
  if(current.playsUsed>=current.maxPlays){updatePlayButton();return}
+ let gate;
+ try{gate=await api("/api/attempt/play",{method:"POST",body:{index:idx,stage:activeStage}})}
+ catch(err){alert(err.message||"无法播放");return}
+ current.playsUsed=gate.playsUsed;
+ current.maxPlays=gate.maxPlays;
+ if(!gate.allowed){updatePlayButton();return}
  const audio=$("songAudio");const sec=current.playSeconds||5;
  $("playSong").disabled=true;$("playSong").textContent="PLAYING…";
- current.playsUsed++;
  audio.currentTime=0;
  audio.play().then(()=>{
   document.querySelector(".songdisc").classList.add("playing");
@@ -349,31 +494,53 @@ function playSongClip(){
  });
 }
 function choose(i,b){if(answered)return;selected=i;document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("next").disabled=false}
-function norm(s){return String(s||"").toLowerCase().normalize("NFKC").replace(/[\s\p{P}\p{S}]/gu,"").replace(/[\u200b-\u200f]/g,"")}
-function submit(timedOut=false){
- if(answered)return;let ok=false;
- if(current.type==="mc"){ok=selected===current.correct;document.querySelectorAll(".option").forEach((b,i)=>{if(i===current.correct)b.classList.add("correct");else if(i===selected)b.classList.add("wrong")})}
- else if(current.type==="typed"){let val=norm($("answerInput").value);ok=[current.answerZh,current.answerEn,...current.aliases].some(a=>norm(a)===val)}
- else{let val=norm($("songInput").value);ok=[current.title,...current.aliases].some(a=>norm(a)===val);$("playSong").disabled=true}
- stopTimer();answered=true;if(ok){score++;breakdown[current.phase]++}
- $("feedback").classList.remove("hidden");
- $("feedback").innerHTML=ok?'<b style="color:#72d69a">✓ CORRECT / 答对了！</b>':'<b style="color:#ef8585">✕ '+(timedOut?'TIME UP / 时间到':'NOT QUITE / 答错了')+'</b><br>';
- const answer=current.type==="song"?current.title:current.answerZh+" / "+current.answerEn;
- $("feedback").innerHTML+="正确答案 / Correct answer: <b>"+answer+"</b>";
- $("next").disabled=false;$("next").textContent=idx===TOTAL_Q-1?"SEE MY RESULT / 查看成绩":"NEXT / 下一题";
+async function submit(){
+ if(answered||answerPending)return;
+ if(current.type==="mc"&&selected==null)return;
+ if(current.type==="song"&&!$("songInput").value.trim())return;
+ answerPending=true;
+ $("next").disabled=true;
+ $("next").textContent="SAVING…";
+ stopAudio();
+ try{
+  const body=current.type==="mc"?{index:idx,choice:selected,stage:activeStage}:{index:idx,text:$("songInput").value,stage:activeStage};
+  const res=await api("/api/attempt/answer",{method:"POST",body});
+  answered=true;
+  if(current.type==="mc"){
+   document.querySelectorAll(".option").forEach((b,i)=>{
+    if(i===res.correctIndex)b.classList.add("correct");
+    else if(i===selected)b.classList.add("wrong");
+   });
+  }
+  $("feedback").classList.remove("hidden");
+  $("feedback").innerHTML=res.correct?'<b style="color:#72d69a">✓ CORRECT / 答对了！</b>':'<b style="color:#ef8585">✕ NOT QUITE / 答错了</b><br>';
+  $("feedback").innerHTML+="正确答案 / Correct answer: <b>"+res.correctText+"</b>";
+  if(res.done&&res.result){
+   pendingResult=res.result;
+   stopElapsedClock();
+   if($("timer")) $("timer").textContent=res.result.elapsedDisplay;
+   $("next").textContent="SEE MY RESULT / 查看成绩";
+  }else $("next").textContent="NEXT / 下一题";
+  $("next").disabled=false;
+ }catch(err){
+  answerPending=false;
+  $("next").disabled=false;
+  $("next").textContent="SUBMIT / 确认答案";
+  alert(err.message||"Could not save this answer");
+ }
 }
-function nextQuestion(){if(!answered){submit();return}idx++;if(idx>=TOTAL_Q){showResult();return}render()}
-function animateScore(target){
+function nextQuestion(){if(!answered){submit();return}if(pendingResult){applyServerResult(pendingResult);return}idx++;render()}
+function animateScore(target,total){
   const el=$("score");const token=++scoreAnimToken;let start=null;const dur=1100;
-  el.textContent="0 / "+TOTAL_Q;
+  el.textContent="0 / "+total;
   function frame(ts){
     if(token!==scoreAnimToken)return;
     if(!start)start=ts;
     const p=Math.min(1,(ts-start)/dur);
     const eased=1-Math.pow(1-p,3);
     const val=Math.round(target*eased);
-    el.textContent=val+" / "+TOTAL_Q;
-    if(p<1)requestAnimationFrame(frame);else if(token===scoreAnimToken)el.textContent=target+" / "+TOTAL_Q;
+    el.textContent=val+" / "+total;
+    if(p<1)requestAnimationFrame(frame);else if(token===scoreAnimToken)el.textContent=target+" / "+total;
   }
   requestAnimationFrame(frame);
 }
@@ -384,7 +551,7 @@ function clearResultFX(){
 }
 function applyRankFX(tier){
   clearResultFX();
-  $("result").classList.add(tier.css);
+  if(tier.css) $("result").classList.add(tier.css);
   $("rankBadge").textContent=tier.badge;
   if(tier.id==="true"){
     const panel=$("resultPanel");
@@ -399,36 +566,57 @@ function applyRankFX(tier){
     }
   }
 }
-function showResult(){
+function showResult(result){
   stopTimer();
-  // Score only counts correct answers; unanswered/wrong never increment score.
-  const finalScore=Math.max(0,Math.min(TOTAL_Q,score|0));
-  const tier=getRankInfo(finalScore);
+  stopElapsedClock();
+  const warmup=activeStage==="warmup"||(result&&result.stage==="warmup");
+  const total=warmup?6:10;
+  const finalScore=Math.max(0,Math.min(total,score|0));
+  const tier=warmup
+    ? {id:"warmup",title:"VIP WARM-UP",css:"",badge:"♛",zh:"",en:""}
+    : getRankInfo(finalScore);
+  $("home").classList.add("hidden");
   $("game").classList.add("hidden");
   $("result").classList.remove("hidden");
   applyRankFX(tier);
-  animateScore(finalScore);
+  animateScore(finalScore,total);
   $("rank").textContent=tier.title;
-  $("message").textContent=tier.zh+"\n"+tier.en;
+  if(warmup){
+    $("message").textContent="YOU'VE COMPLETED THE VIP WARM-UP! 🖤💛\n\nThank you for joining the BIGBANG VIP Challenge!\n\nThis is just the beginning!\n\n🔥 STAY TUNED FOR THE MAIN CHALLENGE!\n\nThe real VIP test is coming next. Get ready to prove how well you know BIGBANG!\n\n🏆 Stand a chance to win a FREE vivo X500 Pro Max rental for the upcoming BIGBANG concert!\n\n📸 SPREAD THE VIP VIBES!\n\nShare your result on Instagram Story.\nTag @yewspace_camerarental.\nInvite your friends to join the challenge.\nShare our event post to spread the word!\n\nSee you at THE MAIN CHALLENGE! 👑";
+  }else{
+    const time=(result&&result.elapsedDisplay)||($("timer")&&$("timer").textContent)||"";
+    const place=result&&result.place?"VIP RANKINGS place: "+result.place+"\n":"";
+    $("message").textContent=tier.zh+"\n"+tier.en+"\n\n"+place+"Completion time: "+time+"\n\nShare your Story and tag @yewspace_camerarental for RM20 off your next vivo X500 Pro Max rental.";
+  }
   $("message").style.whiteSpace="pre-line";
-  $("easyScore").textContent=breakdown.easy+" / 10";
-  $("hardScore").textContent=breakdown.hell+" / 5";
-  $("songScore").textContent=breakdown.song+" / 6";
-  window.__lastResult={score:finalScore,breakdown:{...breakdown},tier};
+  const rows=document.querySelector("#result .breakdown");
+  if(rows) rows.classList.toggle("hidden", warmup);
+  const prize=$("prizeBlock");
+  if(prize) prize.classList.toggle("hidden", warmup);
+  $("easyScore").textContent=breakdown.easy+" / 2";
+  $("hardScore").textContent=breakdown.hard+" / 3";
+  $("songScore").textContent=breakdown.song+" / 5";
+  if(result&&result.place) $("placeLine").textContent="VIP RANKINGS place: "+result.place;
+  else $("placeLine").textContent=warmup?"":"";
+  if(!warmup&&result&&result.whatsappUrl){
+    $("voucherBox").classList.remove("hidden");
+    $("voucherBtn").href=result.whatsappUrl;
+  }else $("voucherBox").classList.add("hidden");
+  window.__lastResult={score:finalScore,total,stage:warmup?"warmup":"main",breakdown:{...breakdown},tier,nickname:result&&result.nickname};
 }
 const BRAND={
   logo:"assets/yew-space-logo.png",
   bg:"assets/concert-bg.png",
   ig:"yewspace_camerarental",
   igUrl:"https://www.instagram.com/yewspace_camerarental/",
-  prizeEn:"Winner gets FOC phone rental — vivo X500 Pro Max during BIGBANG concerts!",
-  prizeZh:"冠军可获演唱会期间 vivo X500 Pro Max FOC phone rental（免费手机租借）"
+  prizeEn:"FREE vivo X500 Pro Max rental for the concert. Sponsored rental, not a phone giveaway.",
+  prizeZh:"演唱会期间 vivo X500 Pro Max 免费租借。这是租借机会，不是赠送手机。"
 };
 function igHandle(){return "@"+BRAND.ig}
 function shareCaption(){
-  const tier=((window.__lastResult&&window.__lastResult.tier&&window.__lastResult.tier.title)||"VIP");
   const s=(window.__lastResult&&window.__lastResult.score!=null)?window.__lastResult.score:score;
-  return "👑 **"+tier+" · "+s+" / 21**\n\n"+
+  const total=(window.__lastResult&&window.__lastResult.total)||10;
+  return "👑 **"+s+" / "+total+"**\n\n"+
     "**YEW SPACE × vivo**\n"+
     "PRESENTS\n"+
     "**BIGBANG VIP CHALLENGE**\n\n"+
@@ -492,13 +680,13 @@ function measureShareLayout(ctx,data,logoImg,profile,W){
   y+=p.brand+gapN(16);
   const title={text:"VIP CHALLENGE",size:p.title,y};
   y+=p.title+gapN(12);
-  const kicker={text:"RESULT CARD",size:p.kicker,y};
+  const kicker={text:"YOUR VIP RESULT",size:p.kicker,y};
   y+=p.kicker+gapN(40);
   const badge={cx:W/2,cy:y+p.badge,r:p.badge,glyph:(data.tier&&data.tier.badge)||"♛"};
   y+=p.badge*2+gapN(32);
   const label={text:"FINAL SCORE",size:p.label,y};
   y+=p.label+gapN(12);
-  const scoreText=((data.score!=null?data.score:0)+" / 21");
+  const scoreText=((data.score!=null?data.score:0)+" / "+(data.total||10));
   ctx.font=shareFont(900,p.score);
   while(p.score>56&&ctx.measureText(scoreText).width>innerW-32){p.score-=4;ctx.font=shareFont(900,p.score)}
   const scoreBox={text:scoreText,size:p.score,y};
@@ -521,15 +709,15 @@ function measureShareLayout(ctx,data,logoImg,profile,W){
   const prize={x:margin,y,w:innerW,h:prizeH,lines:prizeLines,lineH:prizeLineH,size:p.prize};
   y+=prizeH+gapN(24);
   const rowH=Math.round(p.row*2.2);
-  const rowsH=36+3*rowH+12;
-  const rows={
-    x:margin,y,w:innerW,h:rowsH,size:p.row,rowH,
-    items:[
-      ["Easy MC",(data.breakdown&&data.breakdown.easy||0)+" / 10"],
-      ["Hell MC",(data.breakdown&&data.breakdown.hell||0)+" / 5"],
-      ["Guess The Song",(data.breakdown&&data.breakdown.song||0)+" / 6"]
-    ]
-  };
+  const items=data.stage==="warmup"
+    ? [["VIP WARM-UP",(data.score||0)+" / 6"]]
+    : [
+      ["Easy MC",(data.breakdown&&data.breakdown.easy||0)+" / 2"],
+      ["Hard MC",(data.breakdown&&data.breakdown.hard||0)+" / 3"],
+      ["Guess The Song",(data.breakdown&&data.breakdown.song||0)+" / 5"]
+    ];
+  const rowsH=36+items.length*rowH+12;
+  const rows={x:margin,y,w:innerW,h:rowsH,size:p.row,rowH,items};
   y+=rowsH+gapN(40);
   ctx.font=shareFont(800,p.tag);
   const tagText="TAG US   "+igHandle();
@@ -721,15 +909,35 @@ $("igOpenApp").addEventListener("click",openInstagram);
 $("igClose").addEventListener("click",closeIgSheet);
 $("igSheet").addEventListener("click",e=>{if(e.target.id==="igSheet")closeIgSheet()});
 
-/* Deep link: /?play=1 or #play → jump straight into quiz */
+$("showRegisterBtn").addEventListener("click",openRegister);
+$("regBtn").addEventListener("click",submitRegistration);
+$("startWarmupBtn").addEventListener("click",()=>{
+  if(!savedSession||!savedSession.registered){openRegister();return}
+  const warm=savedSession.warmup;
+  if(warm&&warm.status==="completed"&&warm.result){applyServerResult(warm.result);return}
+  startStage("warmup",$("startWarmupBtn"));
+});
+$("startMainBtn").addEventListener("click",()=>{
+  if(!savedSession||!savedSession.registered){openRegister();return}
+  const main=savedSession.main;
+  if(main&&main.status==="completed"&&main.result){applyServerResult(main.result);return}
+  startStage("main",$("startMainBtn"));
+});
+setInterval(()=>{
+  if($("home").classList.contains("hidden")) return;
+  loadSession();
+},30000);
+/* Deep link: /?play=1 or #play opens registration, then the player starts the challenge. */
 (function bootFromQr(){
   try{
     const q=new URLSearchParams(location.search);
     const play=q.get("play")==="1"||q.get("start")==="1"||location.hash==="#play";
     if(!play) return;
     if(history.replaceState) history.replaceState(null,"",location.pathname||"/");
-    startGame();
+    window.__boothEntry=true;
+    openRegister();
   }catch(e){}
 })();
+loadSession();
 
 </script></body></html>

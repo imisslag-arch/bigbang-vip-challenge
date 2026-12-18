@@ -1,13 +1,5 @@
-# Local / source-only (do not publish full archives)
-_source_candidates_readonly/
-BIGBANG_32_candidate_clips/
-*.zip
-*.log
-.DS_Store
-Thumbs.db
+node_modules/
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
 .env
-.env.*
-
-# Editor
-.vscode/
-.idea/

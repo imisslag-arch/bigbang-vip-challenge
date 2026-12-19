@@ -261,7 +261,7 @@ async function main() {
   const publicKeys = Object.keys(board.json.entries[0]).sort().join(",");
   assert(publicKeys === "completionTime,nickname,place,ranking,score,total", "leaderboard entries expose nickname, score, ranking and time only");
   assert(!raw.includes("60123456789") && !raw.includes("VIP-") && !raw.includes("SameNick") === false, "leaderboard JSON contains no phone number or player id");
-  assert(!raw.includes("VIP WARM-UP"), "warm-up results stay off the main rankings");
+  assert(!board.json.entries.some((entry) => entry.ranking === "VIP WARM-UP"), "warm-up results stay off the main rankings");
   assert(board.json.entries.some((entry) => entry.nickname === "SameNick"), "leaderboard shows nicknames");
 
   const john = await register("0181110001", "John");

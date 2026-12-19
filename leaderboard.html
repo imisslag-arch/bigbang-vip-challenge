@@ -15,13 +15,24 @@ body{margin:0;color:#f6f2e9;font-family:Inter,-apple-system,BlinkMacSystemFont,"
 a{color:var(--gold);text-decoration:none}
 h1{font-size:clamp(32px,8vw,52px);line-height:.95;margin:18px 0 8px}
 .sub{color:#c2bba9;line-height:1.5}
-.panel{margin-top:18px;border:1px solid #d8b45a;border-radius:18px;background:#12100ce6;overflow:auto}
+.board{margin-top:22px}
+.board h2{margin:0 0 6px;font-size:clamp(20px,5vw,28px);letter-spacing:.04em}
+.board .note{margin:0 0 10px;color:#c2bba9;font-size:13px;line-height:1.5}
+.panel{border-radius:18px;background:#12100ce6;overflow:auto}
+.main-board .panel{border:1px solid #d8b45a;box-shadow:0 0 28px #d8b45a22}
+.warmup-board .panel{border:1px solid #ffffff22}
+.warmup-board h2{color:#e8d49d}
 table{width:100%;border-collapse:collapse}
 th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #ffffff14;white-space:nowrap}
 th{color:#b9aa83;font-size:11px;letter-spacing:1px}
 td{font-size:15px}
 .place{color:var(--gold);font-weight:800}
 .empty{padding:28px;text-align:center;color:#aaa}
+@media(max-width:599px){
+  .wrap{padding:18px 12px 40px}
+  th,td{padding:10px 8px;font-size:13px}
+  th{font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -29,25 +40,39 @@ td{font-size:15px}
 <main class="wrap">
 <div class="top"><a href="index.html">YEW SPACE × BIGBANG</a><span>PUBLIC BOARD</span></div>
 <h1>VIP<br><span style="color:var(--gold)">RANKINGS</span></h1>
-<p class="sub">Highest score first. If the score is tied, the faster finish ranks higher. Nicknames only.</p>
+<p class="sub">Highest score first. If the score is tied, the faster finish ranks higher. If both are tied, the earlier finish ranks higher. Nicknames only.</p>
+<section class="board main-board">
+<h2>MAIN CHALLENGE</h2>
+<p class="note">Official competition ranking. Warm-up scores are not included.</p>
 <div class="panel">
 <table>
 <thead><tr><th>RANK</th><th>NICKNAME</th><th>SCORE</th><th>FAN RANKING</th><th>TIME</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<p id="empty" class="empty hidden">No completed results yet.</p>
+<p id="empty" class="empty">No completed results yet.</p>
 </div>
+</section>
+<section class="board warmup-board">
+<h2>WARM-UP LEADERBOARD</h2>
+<p class="note">Practice and participation board. This is not the official Main Challenge ranking.</p>
+<div class="panel">
+<table>
+<thead><tr><th>RANK</th><th>NICKNAME</th><th>SCORE</th><th>TIME</th></tr></thead>
+<tbody id="warmupRows"></tbody>
+</table>
+<p id="warmupEmpty" class="empty">No completed warm-up results yet.</p>
+</div>
+</section>
 </main>
 <script>
-const empty=document.getElementById("empty");
-function draw(entries){
-  const body=document.getElementById("rows");
+function draw(bodyId, emptyId, entries, cells){
+  const body=document.getElementById(bodyId);
+  const empty=document.getElementById(emptyId);
   body.innerHTML="";
-  empty.classList.toggle("hidden",entries.length>0);
   empty.style.display=entries.length?"none":"block";
   entries.forEach(row=>{
     const tr=document.createElement("tr");
-    [row.place,row.nickname,row.score+"/10",row.ranking,row.completionTime].forEach((value,index)=>{
+    cells(row).forEach((value,index)=>{
       const td=document.createElement("td");
       td.textContent=value;
       if(index===0) td.className="place";
@@ -59,7 +84,8 @@ function draw(entries){
 async function load(){
   const res=await fetch("/api/leaderboard",{cache:"no-store"});
   const data=await res.json();
-  draw(data.entries||[]);
+  draw("rows","empty",data.entries||[],row=>[row.place,row.nickname,row.score+"/10",row.ranking,row.completionTime]);
+  draw("warmupRows","warmupEmpty",data.warmup||[],row=>[row.place,row.nickname,row.score+"/"+row.total,row.completionTime]);
 }
 load();
 setInterval(load,15000);

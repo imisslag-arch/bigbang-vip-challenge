@@ -403,6 +403,9 @@ async function handleLeaderboard(res) {
   const rows = await db.all(
     "SELECT p.nickname AS nickname, a.score AS score, a.rank_title AS rank_title, a.elapsed_display AS elapsed_display, a.elapsed_seconds AS elapsed_seconds, a.completed_at AS completed_at FROM attempts a JOIN players p ON p.id = a.player_id WHERE a.stage = 'main' AND a.status = 'completed' ORDER BY a.score DESC, a.elapsed_seconds ASC, a.completed_at ASC"
   );
+  const warmupRows = await db.all(
+    "SELECT p.nickname AS nickname, a.score AS score, a.elapsed_display AS elapsed_display FROM attempts a JOIN players p ON p.id = a.player_id WHERE a.stage = 'warmup' AND a.status = 'completed' ORDER BY a.score DESC, a.elapsed_seconds ASC, a.completed_at ASC"
+  );
   json(res, 200, {
     updatedAt: new Date().toISOString(),
     entries: rows.map((row, index) => ({
@@ -411,6 +414,13 @@ async function handleLeaderboard(res) {
       score: row.score,
       total: quiz.TOTAL_Q,
       ranking: row.rank_title,
+      completionTime: row.elapsed_display
+    })),
+    warmup: warmupRows.map((row, index) => ({
+      place: index + 1,
+      nickname: row.nickname,
+      score: row.score,
+      total: 6,
       completionTime: row.elapsed_display
     }))
   });

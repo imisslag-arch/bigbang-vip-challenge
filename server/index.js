@@ -25,7 +25,8 @@ const quiz = require("./quiz");
 
 const ROOT = path.join(__dirname, "..");
 const PORT = Number(process.env.PORT || 8780);
-const REGISTER_LIMIT = Number(process.env.RATE_LIMIT_REGISTER || 8);
+const REGISTER_IP_LIMIT = Number(process.env.RATE_LIMIT_REGISTER || 300);
+const REGISTER_PHONE_LIMIT = Number(process.env.RATE_LIMIT_REGISTER_PHONE || 8);
 const LOGIN_LIMIT = Number(process.env.RATE_LIMIT_LOGIN || 8);
 const hits = new Map();
 
@@ -231,10 +232,6 @@ async function requireAdmin(req, res) {
 const EVENT_TERMS_VERSION = "2026-12-19";
 
 async function handleRegister(req, res) {
-  if (limited("register:" + clientIp(req), REGISTER_LIMIT)) {
-    json(res, 429, { error: "rate_limit", message: "Too many registration attempts. Please wait and try again. 登记太频繁，请稍后再试。" });
-    return;
-  }
   const body = await readBody(req);
   const nick = phone.cleanName(body.nickname, "Nickname", 1, 24);
   if (!nick.ok) return json(res, 400, { error: "invalid_nickname", message: nick.error });
@@ -242,6 +239,14 @@ async function handleRegister(req, res) {
   if (!mobile.ok) return json(res, 400, { error: "invalid_phone", message: mobile.error });
   if (body.eventTermsAccepted !== true) {
     return json(res, 400, { error: "consent_required", message: "Please accept the Event Terms & Conditions and acknowledge the Privacy Notice." });
+  }
+  if (limited("register-phone:" + mobile.normalized, REGISTER_PHONE_LIMIT)) {
+    json(res, 429, { error: "rate_limit", message: "This phone number was submitted too many times. Please wait and try again. 这个手机号提交太多次了，请稍后再试。" });
+    return;
+  }
+  if (limited("register:" + clientIp(req), REGISTER_IP_LIMIT)) {
+    json(res, 429, { error: "rate_limit", message: "Too many registration attempts. Please wait and try again. 登记太频繁，请稍后再试。" });
+    return;
   }
   const now = new Date().toISOString();
   const playerId = newId("VIP-");

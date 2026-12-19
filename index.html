@@ -106,6 +106,24 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 .reg-check span{flex:1;min-width:0}
 .reg-check-required{border:1px solid #d8b45a88;background:#d8b45a14;color:#f6f2e9}
 .reg-check-optional{border:1px solid #ffffff14;background:#ffffff08;color:#a7a7a7}
+.journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;margin:0 0 16px;padding:0}
+.journey li{min-width:0;padding:8px 4px;border-radius:10px;border:1px solid #ffffff14;color:#8d877c;font-size:10px;font-weight:800;letter-spacing:.04em;text-align:center;line-height:1.25}
+.journey li.done{border-color:#5a4925;color:#e8d49d}
+.journey li.current{border-color:#d8b45a;background:#d8b45a1f;color:#fff6d6}
+.journey li{overflow-wrap:anywhere}
+#showRegisterBtn,#startWarmupBtn,#startMainBtn,#viewResultBtn,#startMainFromResult{padding:18px;font-size:17px;letter-spacing:.03em}
+.guide-lead{margin:0 0 10px;color:#f6f2e9;font-size:15px;font-weight:800;text-align:center}
+.howto{margin:0 0 14px;padding:12px;border-radius:14px;border:1px solid #ffffff14;background:#ffffff08}
+.howto-title{margin:0 0 8px;color:#d8b45a;font-size:12px;font-weight:800;letter-spacing:.14em}
+.howto ol{margin:0;padding-left:20px;color:#f6f2e9;font-size:14px;line-height:1.7}
+.welcome-card{margin:0 0 12px;padding:14px;border-radius:14px;border:1px solid #d8b45a88;background:#d8b45a14;text-align:center}
+.welcome-card h2{margin:4px 0;color:#fff6d6;font-size:clamp(24px,7vw,34px);line-height:1.05}
+.welcome-kicker{margin:0;color:#d8b45a;font-size:11px;font-weight:800;letter-spacing:.14em}
+.welcome-card p{margin:6px 0 0;color:#e6dfd0;font-size:14px;line-height:1.4}
+.next-hint{margin:0 0 12px;color:#f6f2e9;font-size:15px;font-weight:800;text-align:center}
+.warmup-next{margin-top:12px;text-align:center}
+.warmup-next p{margin:8px 0;color:#e6dfd0;font-size:14px;line-height:1.45}
+.warmup-soon{color:#f0d58d!important;font-weight:900;letter-spacing:.04em}
 .foot a{color:#d8b45a;text-decoration:none}
 a.btn{display:block;text-align:center;text-decoration:none}
 #game .timerline strong{min-width:4.8ch;font-variant-numeric:tabular-nums}
@@ -114,6 +132,7 @@ a.btn{display:block;text-align:center;text-decoration:none}
 @media(max-width:599px){
   .reg-check{gap:12px;padding:14px 12px;min-height:52px}
   .reg-check input{width:20px;height:20px;flex-basis:20px}
+  .journey li{font-size:9px;padding:8px 2px}
 }
 @media(max-width:374px){
   .wrap{padding:16px 12px calc(28px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
@@ -205,19 +224,25 @@ a.btn{display:block;text-align:center;text-decoration:none}
 </div>
 </div>
 <div class="panel">
-<div class="stats"><div class="stat"><b>2</b><span>EASY</span></div><div class="stat"><b>3</b><span>HARD</span></div><div class="stat"><b>5</b><span>GUESS SONG</span></div></div>
-<p class="sub">VIP WARM-UP · then THE MAIN CHALLENGE</p>
-<p class="note">VIP WARM-UP is 5 easy questions and 1 easy song. THE MAIN CHALLENGE is 2 easy, 3 hard, and 5 song clips.</p>
-<button class="btn" type="button" id="startWarmupBtn" disabled>VIP WARM-UP · COMING SOON</button>
-<p class="note" id="warmupLock">COMING SOON / LOCKED</p>
-<div class="main-announce" id="mainAnnounce">
-<p class="main-headline">THE ULTIMATE VIP EXPERIENCE IS COMING. 👑</p>
-<p class="main-ready">Get ready for your chance to win BIG!</p>
-<p class="main-time">STARTS AT<br>12:00 PM</p>
+<ol class="journey" id="journey" aria-label="Your progress">
+<li data-step="register">REGISTER</li>
+<li data-step="warmup">WARM-UP</li>
+<li data-step="main">MAIN CHALLENGE</li>
+<li data-step="result">RESULT</li>
+</ol>
+<div id="guideNew">
+<p class="guide-lead">Register before you play.</p>
+<button class="btn" type="button" id="showRegisterBtn">REGISTER NOW</button>
+<div class="howto">
+<p class="howto-title">HOW TO PLAY</p>
+<ol>
+<li>REGISTER</li>
+<li>WARM-UP</li>
+<li>MAIN CHALLENGE</li>
+<li>CHECK YOUR RESULT</li>
+</ol>
 </div>
-<button class="btn" type="button" id="startMainBtn" disabled>THE MAIN CHALLENGE</button>
-<p class="note hidden" id="mainLock"></p>
-<button class="btn" type="button" id="showRegisterBtn">JOIN THE CHALLENGE</button>
+</div>
 <div id="registerBox" class="hidden">
 <label class="reg-label" for="regNick">NICKNAME</label>
 <input id="regNick" class="answer" autocomplete="nickname" maxlength="24">
@@ -230,8 +255,25 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <button class="btn" type="button" id="regBtn" disabled>JOIN THE CHALLENGE</button>
 </div>
 <div id="stageHub" class="hidden">
-<p class="note" id="helloNick"></p>
+<div id="welcomeCard" class="welcome-card hidden">
+<p class="welcome-kicker">REGISTRATION COMPLETE</p>
+<h2>YOU'RE IN, VIP!</h2>
+<p id="welcomeName"></p>
+<p>You do not need to register again.</p>
 </div>
+<p class="note" id="helloNick"></p>
+<p class="next-hint" id="nextHint"></p>
+<button class="btn hidden" type="button" id="startWarmupBtn" disabled>START WARM-UP</button>
+<p class="note hidden" id="warmupLock">COMING SOON</p>
+<div class="main-announce hidden" id="mainAnnounce">
+<p class="main-headline">THE MAIN CHALLENGE IS COMING SOON.</p>
+<p class="main-ready">It will open when the event starts.</p>
+</div>
+<button class="btn hidden" type="button" id="startMainBtn" disabled>START MAIN CHALLENGE</button>
+<button class="btn hidden" type="button" id="viewResultBtn">CHECK YOUR RESULT</button>
+<p class="note hidden" id="mainLock"></p>
+</div>
+<p class="sub">VIP WARM-UP · then THE MAIN CHALLENGE</p>
 <a class="btn secondary" href="leaderboard.html">VIP RANKINGS</a>
 </div><div class="foot">MADE FOR BIGBANG VIPs · BOOTH QUIZ</div>
 </section>
@@ -249,6 +291,12 @@ a.btn{display:block;text-align:center;text-decoration:none}
 </div>
 </section>
 <section id="result" class="hidden">
+<ol class="journey" id="resultJourney" aria-label="Your progress">
+<li data-step="register">REGISTER</li>
+<li data-step="warmup">WARM-UP</li>
+<li data-step="main">MAIN CHALLENGE</li>
+<li data-step="result">RESULT</li>
+</ol>
 <article class="result-sheet">
 <header class="result-hero">
 <img src="assets/yew-space-logo.png" alt="YEW'S SPACE" class="result-logo">
@@ -265,6 +313,13 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <div id="warmupStory" class="warmup-story hidden">
 <p class="warmup-done">VIP WARM-UP COMPLETED!</p>
 <p class="warmup-lead">Your VIP journey starts here.</p>
+<div class="warmup-next" id="warmupNext">
+<p>You are on the Warm-up Leaderboard.</p>
+<p>Warm-up scores do not affect the official Main Challenge ranking.</p>
+<p class="warmup-soon hidden" id="warmupMainClosed">COMING SOON<br>THE MAIN CHALLENGE will open when the event starts.</p>
+<button class="btn hidden" type="button" id="startMainFromResult">START MAIN CHALLENGE</button>
+<a class="btn secondary" href="leaderboard.html">VIEW WARM-UP LEADERBOARD</a>
+</div>
 <section class="vip-block vip-reward">
 <p class="vip-kicker">YOUR NEXT CHANCE TO WIN</p>
 <h2>WIN A vivo X500 Pro Max RENTAL!</h2>
@@ -445,29 +500,69 @@ function stageLabel(name, open, status){
   if(status==="in_progress") return name+" · LIVE";
   return name+" · "+(open?"LIVE":"COMING SOON");
 }
+function journeyStep(session){
+  if(!session||!session.registered) return "register";
+  const warm=session.warmup&&session.warmup.status;
+  const main=session.main&&session.main.status;
+  if(main==="completed") return "result";
+  if(warm==="completed") return "main";
+  return "warmup";
+}
+function paintJourney(session){
+  const current=journeyStep(session);
+  const order=["register","warmup","main","result"];
+  const currentIndex=order.indexOf(current);
+  ["journey","resultJourney"].forEach(id=>{
+    const list=$(id);
+    if(!list) return;
+    list.querySelectorAll("li").forEach(item=>{
+      const index=order.indexOf(item.getAttribute("data-step"));
+      item.classList.toggle("current", index===currentIndex);
+      item.classList.toggle("done", index<currentIndex);
+    });
+  });
+}
 function paintStages(session){
+  const registered=!!(session&&session.registered);
   const warm=(session&&session.warmup)||{status:"ready"};
   const main=(session&&session.main)||{status:"ready"};
   const warmupOpen=!!(session&&session.warmupOpen);
   const mainOpen=!!(session&&session.mainOpen);
-  $("startWarmupBtn").classList.remove("hidden");
-  $("startMainBtn").classList.remove("hidden");
-  $("startWarmupBtn").disabled=!warmupOpen && warm.status!=="completed" && warm.status!=="in_progress";
-  $("startMainBtn").disabled=!mainOpen && main.status!=="completed" && main.status!=="in_progress";
-  const mainWaiting=main.status!=="completed"&&main.status!=="in_progress"&&!mainOpen;
-  $("startWarmupBtn").textContent=stageLabel("VIP WARM-UP", warmupOpen, warm.status);
-  $("startMainBtn").textContent=mainWaiting?"THE MAIN CHALLENGE":stageLabel("THE MAIN CHALLENGE", mainOpen, main.status);
-  $("warmupLock").textContent=warm.status==="completed"?"":(warmupOpen?"LIVE":"COMING SOON / LOCKED");
-  $("mainLock").textContent=main.status==="completed"?"":(mainOpen||main.status==="in_progress"?"LIVE":"");
-  $("mainLock").classList.toggle("hidden", !$("mainLock").textContent);
+  const warmDone=warm.status==="completed";
+  const mainDone=main.status==="completed";
+  const showWarmup=registered&&!warmDone;
+  const showMain=registered&&warmDone&&!mainDone&&(mainOpen||main.status==="in_progress");
+  $("startWarmupBtn").classList.toggle("hidden", !showWarmup);
+  $("startMainBtn").classList.toggle("hidden", !showMain);
+  $("viewResultBtn").classList.toggle("hidden", !mainDone);
+  $("startWarmupBtn").disabled=!showWarmup || (!warmupOpen && warm.status!=="in_progress");
+  $("startMainBtn").disabled=!showMain;
+  $("startWarmupBtn").textContent=warm.status==="in_progress"?"CONTINUE WARM-UP":"START WARM-UP";
+  $("startMainBtn").textContent=main.status==="in_progress"?"CONTINUE MAIN CHALLENGE":"START MAIN CHALLENGE";
+  $("warmupLock").textContent=showWarmup&&!warmupOpen?"COMING SOON":"";
+  $("warmupLock").classList.toggle("hidden", !$("warmupLock").textContent);
+  const mainWaiting=registered&&warmDone&&!mainDone&&main.status!=="in_progress"&&!mainOpen;
+  $("mainLock").textContent=mainWaiting?"COMING SOON":"";
+  $("mainLock").classList.toggle("hidden", !mainWaiting);
   $("mainAnnounce").classList.toggle("hidden", !mainWaiting);
+  $("guideNew").classList.toggle("hidden", registered);
+  paintJourney(session);
+  if($("nextHint")){
+    if(!registered) $("nextHint").textContent="";
+    else if(!warmDone) $("nextHint").textContent="Next: start the Warm-up.";
+    else if(mainDone) $("nextHint").textContent="Your Main Challenge result is ready.";
+    else if(mainOpen||main.status==="in_progress") $("nextHint").textContent="Next: start the Main Challenge.";
+    else $("nextHint").textContent="Warm-up is done. The Main Challenge will open when the event starts.";
+  }
 }
 function showHub(session){
   savedSession=session;
   $("showRegisterBtn").classList.add("hidden");
   $("registerBox").classList.add("hidden");
   $("stageHub").classList.remove("hidden");
-  $("helloNick").textContent=session.nickname?("Welcome, "+session.nickname):"";
+  $("welcomeCard").classList.toggle("hidden", !window.__justRegistered);
+  $("welcomeName").textContent=session.nickname?session.nickname:"";
+  $("helloNick").textContent=window.__justRegistered?"":(session.nickname?("Welcome back, "+session.nickname+". You do not need to register again."):"");
   paintStages(session);
   const warm=session.warmup||{status:"ready"};
   const main=session.main||{status:"ready"};
@@ -494,6 +589,7 @@ async function submitRegistration(){
       eventTermsAccepted:true,
       marketingConsent:$("regMarketing").checked===true
     }});
+    window.__justRegistered=true;
     await loadSession();
   }catch(err){
     showRegError(err.message||"Registration failed");
@@ -505,6 +601,8 @@ async function loadSession(){
     savedSession=session;
     paintStages(session);
     if(!session.registered){
+      $("stageHub").classList.add("hidden");
+      $("showRegisterBtn").classList.remove("hidden");
       if(window.__boothEntry) openRegister();
       return;
     }
@@ -677,6 +775,27 @@ function showResult(result){
     $("voucherBtn").href=result.whatsappUrl;
   }else $("voucherBox").classList.add("hidden");
   window.__lastResult={score:finalScore,total,stage:warmup?"warmup":"main",breakdown:{...breakdown},tier,nickname:result&&result.nickname};
+  if(warmup) paintWarmupNext();
+  else refreshJourney();
+}
+async function refreshJourney(){
+  try{
+    savedSession=await api("/api/session");
+    paintJourney(savedSession);
+  }catch(e){}
+}
+async function paintWarmupNext(){
+  let session=savedSession;
+  try{
+    session=await api("/api/session");
+    savedSession=session;
+  }catch(e){}
+  const main=session&&session.main;
+  const mainDone=main&&main.status==="completed";
+  const mainOpen=!!(session&&session.mainOpen);
+  $("warmupMainClosed").classList.toggle("hidden", mainOpen||mainDone);
+  $("startMainFromResult").classList.toggle("hidden", !mainOpen||mainDone);
+  paintJourney(session);
 }
 const BRAND={
   logo:"assets/yew-space-logo.png",
@@ -999,6 +1118,14 @@ $("startMainBtn").addEventListener("click",()=>{
   if(main&&main.status==="completed"&&main.result){applyServerResult(main.result);return}
   startStage("main",$("startMainBtn"));
 });
+$("viewResultBtn").addEventListener("click",()=>{
+  const main=savedSession&&savedSession.main;
+  if(main&&main.status==="completed"&&main.result) applyServerResult(main.result);
+});
+$("startMainFromResult").addEventListener("click",()=>{
+  if(!savedSession||!savedSession.registered){openRegister();return}
+  startStage("main",$("startMainFromResult"));
+});
 setInterval(()=>{
   if($("home").classList.contains("hidden")) return;
   loadSession();
@@ -1011,7 +1138,6 @@ setInterval(()=>{
     if(!play) return;
     if(history.replaceState) history.replaceState(null,"",location.pathname||"/");
     window.__boothEntry=true;
-    openRegister();
   }catch(e){}
 })();
 loadSession();

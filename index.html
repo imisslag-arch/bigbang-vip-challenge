@@ -99,13 +99,22 @@ button,.option,.btn{-webkit-tap-highlight-color:transparent;touch-action:manipul
 .breakdown .row-item b{flex:none}
 #game .panel{background:linear-gradient(145deg,#1b1b1bf2,#0e0e0ef5)!important}
 .reg-label{display:block;margin:12px 0 6px;font-size:12px;letter-spacing:1px;color:#b9aa83;font-weight:800}
-.reg-check{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:13px;line-height:1.45;color:#c2bba9;margin:14px 0}
-.reg-check input{width:auto;margin-top:3px}
+.reg-check{display:flex;gap:12px;align-items:flex-start;text-align:left;font-size:14px;line-height:1.45;color:#c2bba9;margin:12px 0;padding:12px;border-radius:12px;cursor:pointer;min-height:48px}
+.reg-check input{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;border:1.5px solid #8a7340;border-radius:5px;background:#0e0e0e;cursor:pointer}
+.reg-check input:checked{border-color:#d8b45a;background:#d8b45a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%2317120a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.5 8.2 6.4 11l6.1-6.4'/%3E%3C/svg%3E") center / 14px 14px no-repeat}
+.reg-check input:focus-visible{outline:2px solid #d8b45a;outline-offset:2px}
+.reg-check span{flex:1;min-width:0}
+.reg-check-required{border:1px solid #d8b45a88;background:#d8b45a14;color:#f6f2e9}
+.reg-check-optional{border:1px solid #ffffff14;background:#ffffff08;color:#a7a7a7}
 .foot a{color:#d8b45a;text-decoration:none}
 a.btn{display:block;text-align:center;text-decoration:none}
 #game .timerline strong{min-width:4.8ch;font-variant-numeric:tabular-nums}
 
 /* Small phones 320–374 */
+@media(max-width:599px){
+  .reg-check{gap:12px;padding:14px 12px;min-height:52px}
+  .reg-check input{width:20px;height:20px;flex-basis:20px}
+}
 @media(max-width:374px){
   .wrap{padding:16px 12px calc(28px + env(safe-area-inset-bottom));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
   .top{letter-spacing:1px;font-size:11px;gap:8px}
@@ -214,8 +223,8 @@ a.btn{display:block;text-align:center;text-decoration:none}
 <input id="regNick" class="answer" autocomplete="nickname" maxlength="24">
 <label class="reg-label" for="regPhone">PHONE NUMBER</label>
 <input id="regPhone" class="answer" inputmode="tel" autocomplete="tel" placeholder="012-345 6789">
-<label class="reg-check" for="regTerms"><input id="regTerms" type="checkbox"> <span>I accept the <a id="termsLink" href="/bigbang-vip-terms">Event Terms &amp; Conditions</a> and acknowledge the <a id="privacyLink" href="/privacy-notice">YEW SPACE Privacy Notice</a>.</span></label>
-<label class="reg-check" for="regMarketing"><input id="regMarketing" type="checkbox"> <span>I agree to receive future marketing and promotional messages from YEW SPACE. This is optional and is not required to join.</span></label>
+<label class="reg-check reg-check-required" for="regTerms"><input id="regTerms" type="checkbox"> <span>I accept the <a id="termsLink" href="/bigbang-vip-terms">Event Terms &amp; Conditions</a> and acknowledge the <a id="privacyLink" href="/privacy-notice">YEW SPACE Privacy Notice</a>.</span></label>
+<label class="reg-check reg-check-optional" for="regMarketing"><input id="regMarketing" type="checkbox"> <span>I agree to receive future marketing and promotional messages from YEW SPACE. This is optional and is not required to join.</span></label>
 <p class="note">Read the Event Terms &amp; Conditions and the Privacy Notice before you join. Marketing messages are a separate choice.</p>
 <p id="regError" class="feedback hidden"></p>
 <button class="btn" type="button" id="regBtn" disabled>JOIN THE CHALLENGE</button>
